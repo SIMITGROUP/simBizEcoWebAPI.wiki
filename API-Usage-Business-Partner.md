@@ -683,20 +683,28 @@ Body Parameters (`header`):
 | `header.organization_code` | No | valid organization code | use id or code |
 | `header.bpartner_no` | Yes | non-empty string | unique partner number |
 | `header.bpartner_name` | Yes | non-empty string | partner display name |
-| `header.group_id` / `header.group_code` | No | valid group id/code | if code provided, must exist |
-| `header.industry_id` / `header.industry_code` | No | valid industry id/code | if code provided, must exist |
+| `header.group_id` | No | valid group id | if provided, must exist |
+| `header.group_code` | No | valid group code | if provided, must exist |
+| `header.industry_id` | No | valid industry id | if provided, must exist |
+| `header.industry_code` | No | valid industry code | if provided, must exist |
 | `header.isactive` | No | `1` or `0` | default from server if omitted |
 | `header.registered_date` | No | `YYYY-MM-DD` | optional |
 | `header.document_date` | No | `YYYY-MM-DD` | optional |
 | `header.gstno` | No | string | optional |
 | `header.companyno` | No | string | optional |
 | `header.alternatename` | No | string | optional |
-| `header.bankname` / `header.bankaccountno` / `header.bankaccountname` | No | string | optional |
-| `header.shortremarks` / `header.description` / `header.tooltips` | No | string | optional |
-| `header.uname` / `header.pass` | No | string | optional |
+| `header.bankname` | No | string | optional |
+| `header.bankaccountno` | No | string | optional |
+| `header.bankaccountname` | No | string | optional |
+| `header.shortremarks` | No | string | optional |
+| `header.description` | No | string | optional |
+| `header.tooltips` | No | string | optional |
+| `header.uname` | No | string | optional |
+| `header.pass` | No | string | optional |
 | `header.inchargeperson` | No | string | optional |
 | `header.seqno` | No | integer string | optional |
-| `header.membergroup_id` / `header.membergroup_code` | No | valid member group id/code | if code provided, must exist |
+| `header.membergroup_id` | No | valid member group id | if provided, must exist |
+| `header.membergroup_code` | No | valid member group code | if provided, must exist |
 
 Body Parameters (`line`):
 | Field | Required | Accepted Value / Format | Notes |
@@ -704,39 +712,70 @@ Body Parameters (`line`):
 | `line.currency_code` | Yes | valid currency code | example `MYR` |
 | `line.isdebtor` | No | `1` or `0` | debtor flag |
 | `line.iscreditor` | No | `1` or `0` | creditor flag |
-| `line.deliveryterm_id` / `line.deliveryterm_code` | No | valid id/code | optional |
-| `line.tax_id` / `line.tax_code` | No | valid id/code | optional |
-| `line.salesterms_id` / `line.salesterms_code` | No | valid id/code | optional |
-| `line.purchaseterms_id` / `line.purchaseterms_code` | No | valid id/code | optional |
-| `line.salespricetag_id` / `line.salespricetag_code` | No | valid id/code | optional |
-| `line.purchasepricetag_id` / `line.purchasepricetag_code` | No | valid id/code | optional |
-| `line.debtoraccounts_id` / `line.debtoraccounts_code` | No | valid id/code | optional |
-| `line.creditoraccounts_id` / `line.creditoraccounts_code` | No | valid id/code | optional |
-| `line.salesagent_id` / `line.salesagent_code` | No | valid id/code | optional |
-| `line.istransporter` / `line.isprospect` / `line.isdealer` | No | `1` or `0` | optional flags |
+| `line.deliveryterm_id` | No | valid id | optional |
+| `line.deliveryterm_code` | No | valid code | optional |
+| `line.tax_id` | No | valid id | optional |
+| `line.tax_code` | No | valid code | optional |
+| `line.salesterms_id` | No | valid id | optional |
+| `line.salesterms_code` | No | valid code | optional |
+| `line.purchaseterms_id` | No | valid id | optional |
+| `line.purchaseterms_code` | No | valid code | optional |
+| `line.salespricetag_id` | No | valid id | optional |
+| `line.salespricetag_code` | No | valid code | optional |
+| `line.purchasepricetag_id` | No | valid id | optional |
+| `line.purchasepricetag_code` | No | valid code | optional |
+| `line.debtoraccounts_id` | No | valid id | optional |
+| `line.debtoraccounts_code` | No | valid code | optional |
+| `line.creditoraccounts_id` | No | valid id | optional |
+| `line.creditoraccounts_code` | No | valid code | optional |
+| `line.salesagent_id` | No | valid id | optional |
+| `line.salesagent_code` | No | valid code | optional |
+| `line.istransporter` | No | `1` or `0` | optional flag |
+| `line.isprospect` | No | `1` or `0` | optional flag |
+| `line.isdealer` | No | `1` or `0` | optional flag |
 | `line.termcontrol` | No | `1` or `0` | optional |
-| `line.linkorganization_id` / `line.linkorganization_code` | No | valid id/code | optional |
-| `line.linkbranch_id` / `line.linkbranch_code` | No | valid id/code | optional |
-| `line.purchaselimit` / `line.saleslimit` | No | decimal string | optional |
-| `line.iscontrolsaleslimit` / `line.iscontrolsalesterm` / `line.iscontrolpurchaselimit` / `line.iscontrolpurchaseterm` | No | `1` or `0` | optional flags |
+| `line.linkorganization_id` | No | valid id | optional |
+| `line.linkorganization_code` | No | valid code | optional |
+| `line.linkbranch_id` | No | valid id | optional |
+| `line.linkbranch_code` | No | valid code | optional |
+| `line.purchaselimit` | No | decimal string | optional |
+| `line.saleslimit` | No | decimal string | optional |
+| `line.iscontrolsaleslimit` | No | `1` or `0` | optional flag |
+| `line.iscontrolsalesterm` | No | `1` or `0` | optional flag |
+| `line.iscontrolpurchaselimit` | No | `1` or `0` | optional flag |
+| `line.iscontrolpurchaseterm` | No | `1` or `0` | optional flag |
 
 Body Parameters (`address[]`, optional):
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
 | `address[].address_name` | No | string | label |
 | `address[].address_seq` | No | integer string | sequence |
-| `address[].address_street1..4` | No | string | street lines |
-| `address[].address_postcode` / `address[].address_city` | No | string | location |
-| `address[].address_area` / `address[].address_country` | No | valid code/id | optional |
-| `address[].address_tel1` / `address[].address_tel2` / `address[].address_fax` | No | string | contact |
-| `address[].isshipment` / `address[].isinvoice` / `address[].isactive` | No | `1` or `0` | flags |
+| `address[].address_street1` | No | string | street line 1 |
+| `address[].address_street2` | No | string | street line 2 |
+| `address[].address_street3` | No | string | street line 3 |
+| `address[].address_street4` | No | string | street line 4 |
+| `address[].address_postcode` | No | string | postcode |
+| `address[].address_city` | No | string | city |
+| `address[].address_area` | No | valid area id/code | optional |
+| `address[].address_country` | No | valid country code | optional |
+| `address[].address_tel1` | No | string | contact phone 1 |
+| `address[].address_tel2` | No | string | contact phone 2 |
+| `address[].address_fax` | No | string | contact fax |
+| `address[].isshipment` | No | `1` or `0` | shipment flag |
+| `address[].isinvoice` | No | `1` or `0` | invoice flag |
+| `address[].isactive` | No | `1` or `0` | active flag |
 
 Body Parameters (`contact[]`, optional):
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
-| `contact[].contacts_code` / `contact[].contacts_name` | No | string | contact identity |
+| `contact[].contacts_code` | No | string | contact code |
+| `contact[].contacts_name` | No | string | contact name |
 | `contact[].email` | No | email string | optional |
-| `contact[].hpno` / `contact[].hpno2` / `contact[].tel_1` / `contact[].tel_2` / `contact[].fax` | No | string | phone fields |
+| `contact[].hpno` | No | string | mobile phone 1 |
+| `contact[].hpno2` | No | string | mobile phone 2 |
+| `contact[].tel_1` | No | string | telephone 1 |
+| `contact[].tel_2` | No | string | telephone 2 |
+| `contact[].fax` | No | string | fax |
 | `contact[].greeting` | No | string | e.g. `mr`, `ms` |
 | `contact[].gender` | No | `m` or `f` | optional |
 | `contact[].dateofbirth` | No | `YYYY-MM-DD` | optional |
