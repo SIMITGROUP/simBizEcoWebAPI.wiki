@@ -88,6 +88,15 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].uom_id` | string | base uom id |
 | `data[].uom_code` | string | base uom code |
 | `data[].uom_name` | string | base uom name |
+| `data[].base_uom_id` | string | base uom id |
+| `data[].base_uom_code` | string | base uom code |
+| `data[].base_uom_name` | string | base uom name |
+| `data[].sales_uom_id` | string | sales uom id |
+| `data[].sales_uom_code` | string | sales uom code |
+| `data[].sales_uom_name` | string | sales uom name |
+| `data[].purchase_uom_id` | string | purchase uom id |
+| `data[].purchase_uom_code` | string | purchase uom code |
+| `data[].purchase_uom_name` | string | purchase uom name |
 | `data[].balanceqty` | string/number | balance quantity |
 | `data[].isstock` | string | stock flag (`1`/`0`) |
 | `data[].ispurchase` | string | purchase flag (`1`/`0`) |
@@ -95,6 +104,15 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].purchaseprice` | string/number | default purchase price |
 | `data[].sellprice` | string/number | default selling price |
 | `data[].costingmethod_code` | string | costing method |
+| `data[].uom_conversions[]` | array | item UOM conversion rows |
+| `data[].uom_conversions[].itemuom_id` | string | item-uom row id |
+| `data[].uom_conversions[].uom_id` | string | uom id |
+| `data[].uom_conversions[].uom_code` | string | uom code |
+| `data[].uom_conversions[].uom_name` | string | uom name |
+| `data[].uom_conversions[].uom_barcode` | string | uom barcode |
+| `data[].uom_conversions[].rate` | string/number | conversion rate to base UOM |
+| `data[].uom_conversions[].isactive` | string | active flag (`1`/`0`) |
+| `data[].uom_conversions[].updated` | datetime string | conversion row updated datetime |
 | `data[].isactive` | string | active flag (`1`/`0`) |
 | `data[].created` | datetime string | created datetime |
 | `data[].createdby` | string | created by |
@@ -143,6 +161,15 @@ curl -G "https://<host>/api/v3/inventory/items" \
       "uom_id": "1-1-400",
       "uom_code": "PCS",
       "uom_name": "Pieces",
+      "base_uom_id": "1-1-400",
+      "base_uom_code": "PCS",
+      "base_uom_name": "Pieces",
+      "sales_uom_id": "1-1-401",
+      "sales_uom_code": "BOX",
+      "sales_uom_name": "Box",
+      "purchase_uom_id": "1-1-402",
+      "purchase_uom_code": "CTN",
+      "purchase_uom_name": "Carton",
       "balanceqty": "120.0000",
       "isstock": "1",
       "ispurchase": "1",
@@ -150,6 +177,30 @@ curl -G "https://<host>/api/v3/inventory/items" \
       "purchaseprice": "12.5000",
       "sellprice": "18.0000",
       "costingmethod_code": "AVG",
+      "uom_conversions": [
+        {
+          "itemuom_id": "IU001",
+          "item_id": "1-1-10",
+          "uom_id": "1-1-400",
+          "uom_code": "PCS",
+          "uom_name": "Pieces",
+          "uom_barcode": "",
+          "rate": "1.000000",
+          "isactive": "1",
+          "updated": "2026-04-09 09:30:00"
+        },
+        {
+          "itemuom_id": "IU002",
+          "item_id": "1-1-10",
+          "uom_id": "1-1-401",
+          "uom_code": "BOX",
+          "uom_name": "Box",
+          "uom_barcode": "",
+          "rate": "12.000000",
+          "isactive": "1",
+          "updated": "2026-04-09 09:30:00"
+        }
+      ],
       "organization_id": "1",
       "organization_code": "BHH",
       "organization_name": "BHH",
@@ -204,6 +255,15 @@ None.
 | `data.uom_id` | string |
 | `data.uom_code` | string |
 | `data.uom_name` | string |
+| `data.base_uom_id` | string | base uom id |
+| `data.base_uom_code` | string | base uom code |
+| `data.base_uom_name` | string | base uom name |
+| `data.sales_uom_id` | string | sales uom id |
+| `data.sales_uom_code` | string | sales uom code |
+| `data.sales_uom_name` | string | sales uom name |
+| `data.purchase_uom_id` | string | purchase uom id |
+| `data.purchase_uom_code` | string | purchase uom code |
+| `data.purchase_uom_name` | string | purchase uom name |
 | `data.balanceqty` | string/number | balance quantity |
 | `data.isstock` | string |
 | `data.ispurchase` | string |
@@ -260,6 +320,15 @@ curl -X GET "https://<host>/api/v3/inventory/items/1-1-10" \
     "uom_id": "1-1-400",
     "uom_code": "PCS",
     "uom_name": "Pieces",
+    "base_uom_id": "1-1-400",
+    "base_uom_code": "PCS",
+    "base_uom_name": "Pieces",
+    "sales_uom_id": "1-1-401",
+    "sales_uom_code": "BOX",
+    "sales_uom_name": "Box",
+    "purchase_uom_id": "1-1-402",
+    "purchase_uom_code": "CTN",
+    "purchase_uom_name": "Carton",
     "balanceqty": "120.0000",
     "isstock": "1",
     "ispurchase": "1",
@@ -351,6 +420,15 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-code/ITEM001" \
     "uom_id": "1-1-400",
     "uom_code": "PCS",
     "uom_name": "Pieces",
+    "base_uom_id": "1-1-400",
+    "base_uom_code": "PCS",
+    "base_uom_name": "Pieces",
+    "sales_uom_id": "1-1-401",
+    "sales_uom_code": "BOX",
+    "sales_uom_name": "Box",
+    "purchase_uom_id": "1-1-402",
+    "purchase_uom_code": "CTN",
+    "purchase_uom_name": "Carton",
     "balanceqty": "120.0000",
     "isstock": "1",
     "ispurchase": "1",
@@ -442,6 +520,15 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
     "uom_id": "1-1-400",
     "uom_code": "PCS",
     "uom_name": "Pieces",
+    "base_uom_id": "1-1-400",
+    "base_uom_code": "PCS",
+    "base_uom_name": "Pieces",
+    "sales_uom_id": "1-1-401",
+    "sales_uom_code": "BOX",
+    "sales_uom_name": "Box",
+    "purchase_uom_id": "1-1-402",
+    "purchase_uom_code": "CTN",
+    "purchase_uom_name": "Carton",
     "balanceqty": "120.0000",
     "isstock": "1",
     "ispurchase": "1",
