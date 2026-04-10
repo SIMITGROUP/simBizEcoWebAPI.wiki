@@ -4,7 +4,7 @@
 This page is the index for third-party integrators using SimBiz 6 API V3.
 
 ## Base URL
-- Production example: `https://herbal-simbiz-ben.happydev.simitgroup.com/api/v3`
+- Production example: `https://[xxx].simbiz.cloud/api/v3`
 
 ## Authentication
 All protected endpoints require:
