@@ -18,21 +18,16 @@ How to get token:
 For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
 
-## Pagination and All-Records Mode
-- Standard list mode: use `page` + `per_page`.
-- Optional all-records mode: `all=1` or `paginate=0`.
-- In all-records mode, `meta.pagination` can be `null`.
-
 ## Endpoint Summary
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | [`/api/v3/business-partners`](#1-list-business-partners) | GET | List business partners |
-| 2 | [`/api/v3/business-partners/{id}`](#2-get-business-partner-by-id) | GET | Get business partner by id |
-| 3 | [`/api/v3/business-partners/by-no/{bpartnerNo}`](#3-get-business-partner-by-no) | GET | Get business partner by business partner no |
-| 4 | [`/api/v3/business-partners/groups`](#4-reference-lists-groups--industries) | GET | List business partner groups (`id/code/name`) |
-| 5 | [`/api/v3/business-partners/industries`](#4-reference-lists-groups--industries) | GET | List business partner industries (`id/code/name`) |
-| 6 | [`/api/v3/business-partners`](#5-create-business-partner) | POST | Create business partner |
-| 7 | [`/api/v3/business-partners/{id}`](#6-update-business-partner) | PATCH | Update business partner |
+| 1 | `/api/v3/business-partners` | GET | List business partners |
+| 2 | `/api/v3/business-partners/{id}` | GET | Get business partner by id |
+| 3 | `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by no |
+| 4 | `/api/v3/business-partners/groups` | GET | List business partner groups |
+| 5 | `/api/v3/business-partners/industries` | GET | List business partner industries |
+| 6 | `/api/v3/business-partners` | POST | Create business partner |
+| 7 | `/api/v3/business-partners/{id}` | PATCH | Update business partner |
 
 ## 1) List Business Partners
 ### Request
@@ -43,7 +38,7 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` / `paginate` | string | No | `all=1` or `paginate=0` for non-paginated |
+| `all` / `paginate` | string | No | `all=1` or `paginate=0` |
 | `q` | string | No | broad search by no/name/alternate/company |
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
@@ -63,15 +58,12 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `organization_id` / `org_id` | string | No | org filter by id |
 | `organization_code` / `org_code` | string | No | org filter by code |
 
-### Response Fields (Item)
-| Field | Notes |
-|---|---|
-| `bpartner_id`, `bpartner_no`, `bpartner_name` | identity |
-| `alternatename`, `isactive`, `updated` | profile/status |
-| `group_id`, `group_code`, `group_name` | group summary |
-| `industry_id`, `industry_code`, `industry_name` | industry summary |
-| `organization_id`, `organization_code`, `organization_name` | org summary |
-| `currency_code`, `isdebtor`, `iscreditor` | finance flags |
+### Response Fields
+- `bpartner_id`, `bpartner_no`, `bpartner_name`
+- `group_id`, `group_code`, `group_name`
+- `industry_id`, `industry_code`, `industry_name`
+- `organization_id`, `organization_code`, `organization_name`
+- `currency_code`, `isdebtor`, `iscreditor`, `isactive`, `updated`
 
 ### Example cURL
 ```bash
@@ -80,8 +72,6 @@ curl -G "https://<host>/api/v3/business-partners" \
   -H "x-uid: support" \
   --data-urlencode "organization_code=BHH" \
   --data-urlencode "is_debtor=1" \
-  --data-urlencode "updated_from=2026-01-01 00:00:00" \
-  --data-urlencode "updated_to=2026-12-31 23:59:59" \
   --data-urlencode "all=1"
 ```
 
@@ -104,15 +94,14 @@ curl -G "https://<host>/api/v3/business-partners" \
       "organization_code": "BHH",
       "organization_name": "BHH Main",
       "currency_code": "MYR",
+      "isdebtor": "1",
+      "iscreditor": "0",
+      "isactive": "1",
       "updated": "2026-04-09 10:15:00"
     }
   ],
   "meta": {
-    "filters": {
-      "organization_code": "BHH",
-      "is_debtor": "1",
-      "all": "1"
-    },
+    "pagination": null,
     "execute_time_ms": 14,
     "request_time": "2026-04-10 14:10:00",
     "response_time": "2026-04-10 14:10:00"
@@ -124,18 +113,11 @@ curl -G "https://<host>/api/v3/business-partners" \
 ### Request
 `GET /api/v3/business-partners/{id}`
 
-### Path Parameters
-| Parameter | Required | Notes |
-|---|---|---|
-| `id` | Yes | business partner id |
+### Query Parameters
+None.
 
-### Success Response Fields
-- Includes master identity and profile summary:
-  - `bpartner_id`, `bpartner_no`, `bpartner_name`
-  - `group_id`, `group_code`, `group_name`
-  - `industry_id`, `industry_code`, `industry_name`
-  - `organization_id`, `organization_code`, `organization_name`
-  - `currency_code`, `isdebtor`, `iscreditor`
+### Response Fields
+- Same business partner fields as list item, returned as single object.
 
 ### Example cURL
 ```bash
@@ -144,14 +126,45 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
   -H "x-uid: support"
 ```
 
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": {
+    "bpartner_id": "1-1-1",
+    "bpartner_no": "BP0001",
+    "bpartner_name": "ABC Trading",
+    "group_id": "1-1-10",
+    "group_code": "CUST",
+    "group_name": "Customer",
+    "industry_id": "1-1-20",
+    "industry_code": "TRD",
+    "industry_name": "Trading",
+    "organization_id": "1",
+    "organization_code": "BHH",
+    "organization_name": "BHH Main",
+    "currency_code": "MYR",
+    "isdebtor": "1",
+    "iscreditor": "0",
+    "updated": "2026-04-09 10:15:00"
+  },
+  "meta": {
+    "execute_time_ms": 8,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
+}
+```
+
 ## 3) Get Business Partner by No
 ### Request
 `GET /api/v3/business-partners/by-no/{bpartnerNo}`
 
-### Path Parameters
-| Parameter | Required | Notes |
-|---|---|---|
-| `bpartnerNo` | Yes | business partner number |
+### Query Parameters
+None.
+
+### Response Fields
+- Same business partner fields as get-by-id.
 
 ### Example cURL
 ```bash
@@ -160,10 +173,39 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
   -H "x-uid: support"
 ```
 
-## 4) Reference Lists (Groups / Industries)
-### Endpoints
-- `GET /api/v3/business-partners/groups`
-- `GET /api/v3/business-partners/industries`
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": {
+    "bpartner_id": "1-1-1",
+    "bpartner_no": "BP0001",
+    "bpartner_name": "ABC Trading",
+    "group_id": "1-1-10",
+    "group_code": "CUST",
+    "group_name": "Customer",
+    "industry_id": "1-1-20",
+    "industry_code": "TRD",
+    "industry_name": "Trading",
+    "organization_id": "1",
+    "organization_code": "BHH",
+    "organization_name": "BHH Main",
+    "currency_code": "MYR",
+    "isdebtor": "1",
+    "iscreditor": "0",
+    "updated": "2026-04-09 10:15:00"
+  },
+  "meta": {
+    "execute_time_ms": 8,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
+}
+```
+
+## 4) List Business Partner Groups
+### Request
+`GET /api/v3/business-partners/groups`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -171,14 +213,8 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 | `organization_id` / `org_id` | string | No | org filter by id |
 | `organization_code` / `org_code` | string | No | org filter by code |
 
-### Response Pattern
-Each endpoint returns array of:
-- `id`
-- `code`
-- `name`
-
-For Chart of Accounts, use Accounting endpoint:
-- `GET /api/v3/accounts`
+### Response Fields
+- `id`, `code`, `name`, `updated`
 
 ### Example cURL
 ```bash
@@ -188,17 +224,66 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
   --data-urlencode "org_code=BHH"
 ```
 
-## 5) Create Business Partner
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": [
+    { "id": "1-1-10", "code": "CUST", "name": "Customer", "updated": "" }
+  ],
+  "meta": {
+    "execute_time_ms": 5,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
+}
+```
+
+## 5) List Business Partner Industries
+### Request
+`GET /api/v3/business-partners/industries`
+
+### Query Parameters
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `organization_id` / `org_id` | string | No | org filter by id |
+| `organization_code` / `org_code` | string | No | org filter by code |
+
+### Response Fields
+- `id`, `code`, `name`, `updated`
+
+### Example cURL
+```bash
+curl -G "https://<host>/api/v3/business-partners/industries" \
+  -H "Authorization: Bearer <token>" \
+  -H "x-uid: support" \
+  --data-urlencode "org_code=BHH"
+```
+
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": [
+    { "id": "1-1-20", "code": "TRD", "name": "Trading", "updated": "" }
+  ],
+  "meta": {
+    "execute_time_ms": 5,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
+}
+```
+
+## 6) Create Business Partner
 ### Request
 `POST /api/v3/business-partners`
 
-### JSON Body
-| Field | Required | Notes |
-|---|---|---|
-| `header` | Yes | header fields |
-| `line` | Yes | line fields |
-| `address` | No | address list |
-| `contact` | No | contact list |
+### Query Parameters
+None.
+
+### Response Fields
+- `status`, `document_id`, `updated`
 
 ### Example cURL
 ```bash
@@ -240,13 +325,15 @@ curl -X POST "https://<host>/api/v3/business-partners" \
 }
 ```
 
-## 6) Update Business Partner
+## 7) Update Business Partner
 ### Request
 `PATCH /api/v3/business-partners/{id}`
 
-### Notes
-- `id` path parameter is used as target id.
-- Partial updates are allowed.
+### Query Parameters
+None.
+
+### Response Fields
+- `status`, `document_id`, `updated`
 
 ### Example cURL
 ```bash
@@ -262,4 +349,21 @@ curl -X PATCH "https://<host>/api/v3/business-partners/1-1-1" \
       "currency_code": "MYR"
     }
   }'
+```
+
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": {
+    "status": "OK",
+    "document_id": "1-1-1",
+    "updated": ""
+  },
+  "meta": {
+    "execute_time_ms": 21,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
+}
 ```
