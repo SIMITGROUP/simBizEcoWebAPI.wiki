@@ -1,5 +1,3 @@
-# API Usage - Sales
-
 ## Purpose
 This page explains how third-party systems should call Sales APIs in SimBiz 6 API V3.
 
