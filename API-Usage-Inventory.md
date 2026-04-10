@@ -42,24 +42,31 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` / `paginate` | string | No | `all=1` or `paginate=0` |
+| `all` | string | No |
+| `paginate` | string | No |
 | `q` | string | No | search by code/name/barcode |
 | `item_id` | string | No | exact item id |
 | `item_code` | string | No | exact item code |
 | `item_name` | string | No | partial item name |
 | `item_barcode` | string | No | exact barcode |
-| `category_id` / `category_code` | string | No | category filter |
-| `brand_id` / `brand_code` | string | No | brand filter |
-| `type_id` / `type_code` | string | No | type filter |
-| `uom_id` / `uom_code` | string | No | base uom filter |
+| `category_id` | string | No |
+| `category_code` | string | No |
+| `brand_id` | string | No |
+| `brand_code` | string | No |
+| `type_id` | string | No |
+| `type_code` | string | No |
+| `uom_id` | string | No |
+| `uom_code` | string | No |
 | `is_active` | string | No | `1/0/true/false/yes/no` |
 | `is_stock` | string | No | `1/0/true/false/yes/no` |
 | `is_purchase` | string | No | `1/0/true/false/yes/no` |
 | `is_sold` | string | No | `1/0/true/false/yes/no` |
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -158,24 +165,9 @@ curl -G "https://<host>/api/v3/inventory/items" \
       "organization_id": "1",
       "organization_code": "BHH",
       "q": "ITEM",
-      "item_id": "",
-      "item_code": "",
-      "item_name": "",
-      "item_barcode": "",
-      "category_id": "",
-      "category_code": "",
-      "brand_id": "",
-      "brand_code": "",
-      "type_id": "",
-      "type_code": "",
-      "uom_id": "",
       "uom_code": "PCS",
       "is_active": "1",
-      "is_stock": "1",
-      "is_purchase": "",
-      "is_sold": "",
-      "updated_from": "",
-      "updated_to": ""
+      "is_stock": "1"
     },
     "pagination": null,
     "execute_time_ms": 15,
@@ -200,18 +192,42 @@ None.
 | `data.item_code` | string | item code |
 | `data.item_name` | string | item name |
 | `data.item_barcode` | string | item barcode |
-| `data.category_id` / `data.category_code` / `data.category_name` | string | category fields |
-| `data.brand_id` / `data.brand_code` / `data.brand_name` | string | brand fields |
-| `data.type_id` / `data.type_code` / `data.type_name` | string | type fields |
-| `data.uom_id` / `data.uom_code` / `data.uom_name` | string | base uom fields |
+| `data.category_id` | string |
+| `data.category_code` | string |
+| `data.category_name` | string |
+| `data.brand_id` | string |
+| `data.brand_code` | string |
+| `data.brand_name` | string |
+| `data.type_id` | string |
+| `data.type_code` | string |
+| `data.type_name` | string |
+| `data.uom_id` | string |
+| `data.uom_code` | string |
+| `data.uom_name` | string |
 | `data.balanceqty` | string/number | balance quantity |
-| `data.isstock` / `data.ispurchase` / `data.issold` | string | stock/purchase/sold flags |
-| `data.purchaseprice` / `data.sellprice` | string/number | default pricing |
+| `data.isstock` | string |
+| `data.ispurchase` | string |
+| `data.issold` | string |
+| `data.purchaseprice` | string/number |
+| `data.sellprice` | string/number |
 | `data.costingmethod_code` | string | costing method |
+| `data.uom_conversions[]` | array | item UOM conversion rows |
+| `data.uom_conversions[].itemuom_id` | string | item-uom row id |
+| `data.uom_conversions[].uom_id` | string | uom id |
+| `data.uom_conversions[].uom_code` | string | uom code |
+| `data.uom_conversions[].uom_name` | string | uom name |
+| `data.uom_conversions[].uom_barcode` | string | uom barcode |
+| `data.uom_conversions[].rate` | string/number | conversion rate to base UOM |
+| `data.uom_conversions[].isactive` | string | active flag (`1`/`0`) |
+| `data.uom_conversions[].updated` | datetime string | row updated datetime |
 | `data.isactive` | string | active flag (`1`/`0`) |
-| `data.created` / `data.createdby` | datetime string / string | created audit fields |
-| `data.updated` / `data.updatedby` | datetime string / string | updated audit fields |
-| `data.organization_id` / `data.organization_code` / `data.organization_name` | string | organization fields |
+| `data.created` | datetime string / string |
+| `data.createdby` | datetime string / string |
+| `data.updated` | datetime string / string |
+| `data.updatedby` | datetime string / string |
+| `data.organization_id` | string |
+| `data.organization_code` | string |
+| `data.organization_name` | string |
 | `meta.execute_time_ms` | int | execution time in ms |
 | `meta.request_time` | datetime string | request timestamp |
 | `meta.response_time` | datetime string | response timestamp |
@@ -251,6 +267,30 @@ curl -X GET "https://<host>/api/v3/inventory/items/1-1-10" \
     "purchaseprice": "12.5000",
     "sellprice": "18.0000",
     "costingmethod_code": "AVG",
+    "uom_conversions": [
+      {
+        "itemuom_id": "IU001",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-400",
+        "uom_code": "PCS",
+        "uom_name": "Pieces",
+        "uom_barcode": "",
+        "rate": "1.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      },
+      {
+        "itemuom_id": "IU002",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-401",
+        "uom_code": "BOX",
+        "uom_name": "Box",
+        "uom_barcode": "",
+        "rate": "12.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      }
+    ],
     "organization_id": "1",
     "organization_code": "BHH",
     "organization_name": "BHH",
@@ -318,6 +358,30 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-code/ITEM001" \
     "purchaseprice": "12.5000",
     "sellprice": "18.0000",
     "costingmethod_code": "AVG",
+    "uom_conversions": [
+      {
+        "itemuom_id": "IU001",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-400",
+        "uom_code": "PCS",
+        "uom_name": "Pieces",
+        "uom_barcode": "",
+        "rate": "1.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      },
+      {
+        "itemuom_id": "IU002",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-401",
+        "uom_code": "BOX",
+        "uom_name": "Box",
+        "uom_barcode": "",
+        "rate": "12.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      }
+    ],
     "organization_id": "1",
     "organization_code": "BHH",
     "organization_name": "BHH",
@@ -385,6 +449,30 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
     "purchaseprice": "12.5000",
     "sellprice": "18.0000",
     "costingmethod_code": "AVG",
+    "uom_conversions": [
+      {
+        "itemuom_id": "IU001",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-400",
+        "uom_code": "PCS",
+        "uom_name": "Pieces",
+        "uom_barcode": "",
+        "rate": "1.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      },
+      {
+        "itemuom_id": "IU002",
+        "item_id": "1-1-10",
+        "uom_id": "1-1-401",
+        "uom_code": "BOX",
+        "uom_name": "Box",
+        "uom_barcode": "",
+        "rate": "12.000000",
+        "isactive": "1",
+        "updated": "2026-04-09 09:30:00"
+      }
+    ],
     "organization_id": "1",
     "organization_code": "BHH",
     "organization_name": "BHH",
@@ -450,8 +538,10 @@ curl -G "https://<host>/api/v3/inventory/items/count" \
 |---|---|---|---|
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -563,8 +653,10 @@ curl -G "https://<host>/api/v3/inventory/reports/stock" \
 | `separate_location` | int/string | No | `1` to split by location |
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -622,8 +714,10 @@ curl -G "https://<host>/api/v3/inventory/stocks/by-location" \
 ### Query Parameters
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -665,15 +759,21 @@ Body is required (JSON).
 Body Parameters:
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
-| `organization_id` / `organization_code` | No | valid org id/code | token org fallback when omitted |
+| `organization_id` | No | valid org id/code |
+| `organization_code` | No | valid org id/code |
 | `data` | Yes | object | root payload object |
 | `data.header.item_code` | Yes | non-empty string | item code |
 | `data.header.item_name` | Yes | non-empty string | item name |
-| `data.header.category_id` / `data.header.category_code` | No | valid id/code | category reference |
-| `data.header.brand_id` / `data.header.brand_code` | No | valid id/code | brand reference |
-| `data.header.type_id` / `data.header.type_code` | No | valid id/code | type reference |
+| `data.header.category_id` | No | valid id/code |
+| `data.header.category_code` | No | valid id/code |
+| `data.header.brand_id` | No | valid id/code |
+| `data.header.brand_code` | No | valid id/code |
+| `data.header.type_id` | No | valid id/code |
+| `data.header.type_code` | No | valid id/code |
 | `data.line.baseuom_code` | Yes | valid uom code | base UOM |
-| `data.line.isstock` / `data.line.issold` / `data.line.ispurchase` | No | `1` or `0` | item flags |
+| `data.line.isstock` | No | `1` or `0` |
+| `data.line.issold` | No | `1` or `0` |
+| `data.line.ispurchase` | No | `1` or `0` |
 
 ### Query Parameters
 None.
@@ -740,14 +840,20 @@ Body is required (JSON) and carries changed values.
 Body Parameters:
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
-| `organization_id` / `organization_code` | No | valid org id/code | token org fallback when omitted |
+| `organization_id` | No | valid org id/code |
+| `organization_code` | No | valid org id/code |
 | `data` | Yes | object | root payload object |
 | `data.header.item_name` | No | non-empty string | update name |
-| `data.header.category_id` / `data.header.category_code` | No | valid id/code | category update |
-| `data.header.brand_id` / `data.header.brand_code` | No | valid id/code | brand update |
-| `data.header.type_id` / `data.header.type_code` | No | valid id/code | type update |
+| `data.header.category_id` | No | valid id/code |
+| `data.header.category_code` | No | valid id/code |
+| `data.header.brand_id` | No | valid id/code |
+| `data.header.brand_code` | No | valid id/code |
+| `data.header.type_id` | No | valid id/code |
+| `data.header.type_code` | No | valid id/code |
 | `data.line.baseuom_code` | No | valid uom code | update UOM |
-| `data.line.isstock` / `data.line.issold` / `data.line.ispurchase` | No | `1` or `0` | update flags |
+| `data.line.isstock` | No | `1` or `0` |
+| `data.line.issold` | No | `1` or `0` |
+| `data.line.ispurchase` | No | `1` or `0` |
 
 ### Query Parameters
 None.
