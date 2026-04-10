@@ -65,15 +65,24 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].bpartner_id` | string | business partner id |
 | `data[].bpartner_no` | string | business partner no |
 | `data[].bpartner_name` | string | business partner name |
-| `data[].group_id` / `group_code` / `group_name` | string | group summary |
-| `data[].industry_id` / `industry_code` / `industry_name` | string | industry summary |
-| `data[].organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data[].group_id` | string | group id |
+| `data[].group_code` | string | group code |
+| `data[].group_name` | string | group name |
+| `data[].industry_id` | string | industry id |
+| `data[].industry_code` | string | industry code |
+| `data[].industry_name` | string | industry name |
+| `data[].organization_id` | string | organization id |
+| `data[].organization_code` | string | organization code |
+| `data[].organization_name` | string | organization name |
 | `data[].currency_code` | string | currency code |
-| `data[].isdebtor` / `iscreditor` / `isactive` | string | flag (`1`/`0`) |
+| `data[].isdebtor` | string | debtor flag (`1`/`0`) |
+| `data[].iscreditor` | string | creditor flag (`1`/`0`) |
+| `data[].isactive` | string | active flag (`1`/`0`) |
 | `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.pagination` | object/null | pagination object or `null` for `all=1` |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -133,14 +142,22 @@ None.
 | `data.bpartner_id` | string | business partner id |
 | `data.bpartner_no` | string | business partner no |
 | `data.bpartner_name` | string | business partner name |
-| `data.group_id` / `group_code` / `group_name` | string | group summary |
-| `data.industry_id` / `industry_code` / `industry_name` | string | industry summary |
-| `data.organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data.group_id` | string | group id |
+| `data.group_code` | string | group code |
+| `data.group_name` | string | group name |
+| `data.industry_id` | string | industry id |
+| `data.industry_code` | string | industry code |
+| `data.industry_name` | string | industry name |
+| `data.organization_id` | string | organization id |
+| `data.organization_code` | string | organization code |
+| `data.organization_name` | string | organization name |
 | `data.currency_code` | string | currency code |
-| `data.isdebtor` / `iscreditor` | string | flag (`1`/`0`) |
+| `data.isdebtor` | string | debtor flag (`1`/`0`) |
+| `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -193,14 +210,22 @@ None.
 | `data.bpartner_id` | string | business partner id |
 | `data.bpartner_no` | string | business partner no |
 | `data.bpartner_name` | string | business partner name |
-| `data.group_id` / `group_code` / `group_name` | string | group summary |
-| `data.industry_id` / `industry_code` / `industry_name` | string | industry summary |
-| `data.organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data.group_id` | string | group id |
+| `data.group_code` | string | group code |
+| `data.group_name` | string | group name |
+| `data.industry_id` | string | industry id |
+| `data.industry_code` | string | industry code |
+| `data.industry_name` | string | industry name |
+| `data.organization_id` | string | organization id |
+| `data.organization_code` | string | organization code |
+| `data.organization_name` | string | organization name |
 | `data.currency_code` | string | currency code |
-| `data.isdebtor` / `data.iscreditor` | string | flag (`1`/`0`) |
+| `data.isdebtor` | string | debtor flag (`1`/`0`) |
+| `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -258,7 +283,8 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 | `data[].name` | string | group name |
 | `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -302,7 +328,8 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
 | `data[].name` | string | industry name |
 | `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -417,7 +444,8 @@ None.
 | `data.document_id` | string | created business partner id |
 | `data.updated` | datetime string | empty string in command response |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
@@ -507,7 +535,8 @@ None.
 | `data.document_id` | string | updated business partner id |
 | `data.updated` | datetime string | empty string in command response |
 | `meta.execute_time_ms` | int | execution time in ms |
-| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
+| `meta.request_time` | datetime string | request timestamp |
+| `meta.response_time` | datetime string | response timestamp |
 
 ### Example cURL
 ```bash
