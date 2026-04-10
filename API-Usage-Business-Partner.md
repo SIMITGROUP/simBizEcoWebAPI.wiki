@@ -103,7 +103,8 @@ curl -G "https://<host>/api/v3/business-partners" \
       "organization_id": "1",
       "organization_code": "BHH",
       "organization_name": "BHH Main",
-      "currency_code": "MYR"
+      "currency_code": "MYR",
+      "updated": "2026-04-09 10:15:00"
     }
   ],
   "meta": {
@@ -111,7 +112,10 @@ curl -G "https://<host>/api/v3/business-partners" \
       "organization_code": "BHH",
       "is_debtor": "1",
       "all": "1"
-    }
+    },
+    "execute_time_ms": 14,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
   }
 }
 ```
@@ -225,9 +229,14 @@ curl -X POST "https://<host>/api/v3/business-partners" \
   "status": "OK",
   "data": {
     "status": "OK",
-    "document_id": "1-1-1"
+    "document_id": "1-1-1",
+    "updated": ""
   },
-  "meta": {}
+  "meta": {
+    "execute_time_ms": 22,
+    "request_time": "2026-04-10 14:10:00",
+    "response_time": "2026-04-10 14:10:00"
+  }
 }
 ```
 
