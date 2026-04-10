@@ -55,6 +55,7 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `is_creditor` | string | No | `1/0/true/false/yes/no` |
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
+| `with_details` | string | No | `1/true/yes` to include `address[]` and `contact[]` in list rows |
 | `organization_id` / `org_id` | string | No | org filter by id |
 | `organization_code` / `org_code` | string | No | org filter by code |
 
@@ -79,6 +80,8 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].iscreditor` | string | creditor flag (`1`/`0`) |
 | `data[].isactive` | string | active flag (`1`/`0`) |
 | `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `data[].address[]` | array | present when `with_details=1` |
+| `data[].contact[]` | array | present when `with_details=1` |
 | `meta.pagination` | object/null | pagination object or `null` for `all=1` |
 | `meta.execute_time_ms` | int | execution time in ms |
 | `meta.request_time` | datetime string | request timestamp |
@@ -91,6 +94,7 @@ curl -G "https://<host>/api/v3/business-partners" \
   -H "x-uid: support" \
   --data-urlencode "organization_code=BHH" \
   --data-urlencode "is_debtor=1" \
+  --data-urlencode "with_details=1" \
   --data-urlencode "all=1"
 ```
 
@@ -116,7 +120,19 @@ curl -G "https://<host>/api/v3/business-partners" \
       "isdebtor": "1",
       "iscreditor": "0",
       "isactive": "1",
-      "updated": "2026-04-09 10:15:00"
+      "updated": "2026-04-09 10:15:00",
+      "address": [
+        {
+          "address_id": "AD001",
+          "address_name": "HQ"
+        }
+      ],
+      "contact": [
+        {
+          "contacts_id": "CT001",
+          "contacts_name": "John Tan"
+        }
+      ]
     }
   ],
   "meta": {
@@ -155,6 +171,54 @@ None.
 | `data.isdebtor` | string | debtor flag (`1`/`0`) |
 | `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `data.address[]` | array | multiple address rows |
+| `data.address[].address_id` | string | address id |
+| `data.address[].address_name` | string | address label |
+| `data.address[].address_seq` | string | address sequence |
+| `data.address[].address_street1` | string | street line 1 |
+| `data.address[].address_street2` | string | street line 2 |
+| `data.address[].address_street3` | string | street line 3 |
+| `data.address[].address_street4` | string | street line 4 |
+| `data.address[].address_postcode` | string | postcode |
+| `data.address[].address_city` | string | city |
+| `data.address[].address_area` | string | area id |
+| `data.address[].address_area_code` | string | area code |
+| `data.address[].address_area_name` | string | area name |
+| `data.address[].address_country` | string | country code |
+| `data.address[].address_country_name` | string | country name |
+| `data.address[].address_tel1` | string | tel 1 |
+| `data.address[].address_tel2` | string | tel 2 |
+| `data.address[].address_fax` | string | fax |
+| `data.address[].address_desc` | string | description |
+| `data.address[].isshipment` | string | shipment flag (`1`/`0`) |
+| `data.address[].isinvoice` | string | invoice flag (`1`/`0`) |
+| `data.address[].isactive` | string | active flag (`1`/`0`) |
+| `data.address[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `data.contact[]` | array | multiple contact rows |
+| `data.contact[].contacts_id` | string | contact id |
+| `data.contact[].contacts_code` | string | contact code |
+| `data.contact[].contacts_name` | string | contact name |
+| `data.contact[].alternatename` | string | alternate name |
+| `data.contact[].description` | string | description |
+| `data.contact[].greeting` | string | greeting |
+| `data.contact[].email` | string | email |
+| `data.contact[].hpno` | string | mobile no 1 |
+| `data.contact[].hpno2` | string | mobile no 2 |
+| `data.contact[].tel_1` | string | tel 1 |
+| `data.contact[].tel_2` | string | tel 2 |
+| `data.contact[].fax` | string | fax |
+| `data.contact[].department` | string | department |
+| `data.contact[].uid` | string | uid |
+| `data.contact[].ic_no` | string | ic no |
+| `data.contact[].races_id` | string | race id |
+| `data.contact[].races_code` | string | race code |
+| `data.contact[].races_name` | string | race name |
+| `data.contact[].gender` | string | gender |
+| `data.contact[].language` | string | language |
+| `data.contact[].dateofbirth` | date string | `YYYY-MM-DD` or empty |
+| `data.contact[].seqno` | string | sequence |
+| `data.contact[].isactive` | string | active flag (`1`/`0`) |
+| `data.contact[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
 | `meta.request_time` | datetime string | request timestamp |
 | `meta.response_time` | datetime string | response timestamp |
@@ -186,7 +250,61 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
     "currency_code": "MYR",
     "isdebtor": "1",
     "iscreditor": "0",
-    "updated": "2026-04-09 10:15:00"
+    "updated": "2026-04-09 10:15:00",
+    "address": [
+      {
+        "address_id": "AD001",
+        "address_name": "HQ",
+        "address_seq": "1",
+        "address_street1": "No 1 Jalan A",
+        "address_street2": "",
+        "address_street3": "",
+        "address_street4": "",
+        "address_postcode": "50450",
+        "address_city": "Kuala Lumpur",
+        "address_area": "AR01",
+        "address_area_code": "KL",
+        "address_area_name": "Kuala Lumpur",
+        "address_country": "MY",
+        "address_country_name": "Malaysia",
+        "address_tel1": "03-12345678",
+        "address_tel2": "",
+        "address_fax": "",
+        "address_desc": "",
+        "isshipment": "1",
+        "isinvoice": "1",
+        "isactive": "1",
+        "updated": "2026-04-09 10:15:00"
+      }
+    ],
+    "contact": [
+      {
+        "contacts_id": "CT001",
+        "contacts_code": "PIC01",
+        "contacts_name": "John Tan",
+        "alternatename": "",
+        "description": "",
+        "greeting": "mr",
+        "email": "john@example.com",
+        "hpno": "0123456789",
+        "hpno2": "",
+        "tel_1": "",
+        "tel_2": "",
+        "fax": "",
+        "department": "Sales",
+        "uid": "",
+        "ic_no": "",
+        "races_id": "R01",
+        "races_code": "CH",
+        "races_name": "Chinese",
+        "gender": "m",
+        "language": "en",
+        "dateofbirth": "",
+        "seqno": "1",
+        "isactive": "1",
+        "updated": "2026-04-09 10:15:00"
+      }
+    ]
   },
   "meta": {
     "execute_time_ms": 8,
@@ -223,6 +341,54 @@ None.
 | `data.isdebtor` | string | debtor flag (`1`/`0`) |
 | `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `data.address[]` | array | multiple address rows |
+| `data.address[].address_id` | string | address id |
+| `data.address[].address_name` | string | address label |
+| `data.address[].address_seq` | string | address sequence |
+| `data.address[].address_street1` | string | street line 1 |
+| `data.address[].address_street2` | string | street line 2 |
+| `data.address[].address_street3` | string | street line 3 |
+| `data.address[].address_street4` | string | street line 4 |
+| `data.address[].address_postcode` | string | postcode |
+| `data.address[].address_city` | string | city |
+| `data.address[].address_area` | string | area id |
+| `data.address[].address_area_code` | string | area code |
+| `data.address[].address_area_name` | string | area name |
+| `data.address[].address_country` | string | country code |
+| `data.address[].address_country_name` | string | country name |
+| `data.address[].address_tel1` | string | tel 1 |
+| `data.address[].address_tel2` | string | tel 2 |
+| `data.address[].address_fax` | string | fax |
+| `data.address[].address_desc` | string | description |
+| `data.address[].isshipment` | string | shipment flag (`1`/`0`) |
+| `data.address[].isinvoice` | string | invoice flag (`1`/`0`) |
+| `data.address[].isactive` | string | active flag (`1`/`0`) |
+| `data.address[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `data.contact[]` | array | multiple contact rows |
+| `data.contact[].contacts_id` | string | contact id |
+| `data.contact[].contacts_code` | string | contact code |
+| `data.contact[].contacts_name` | string | contact name |
+| `data.contact[].alternatename` | string | alternate name |
+| `data.contact[].description` | string | description |
+| `data.contact[].greeting` | string | greeting |
+| `data.contact[].email` | string | email |
+| `data.contact[].hpno` | string | mobile no 1 |
+| `data.contact[].hpno2` | string | mobile no 2 |
+| `data.contact[].tel_1` | string | tel 1 |
+| `data.contact[].tel_2` | string | tel 2 |
+| `data.contact[].fax` | string | fax |
+| `data.contact[].department` | string | department |
+| `data.contact[].uid` | string | uid |
+| `data.contact[].ic_no` | string | ic no |
+| `data.contact[].races_id` | string | race id |
+| `data.contact[].races_code` | string | race code |
+| `data.contact[].races_name` | string | race name |
+| `data.contact[].gender` | string | gender |
+| `data.contact[].language` | string | language |
+| `data.contact[].dateofbirth` | date string | `YYYY-MM-DD` or empty |
+| `data.contact[].seqno` | string | sequence |
+| `data.contact[].isactive` | string | active flag (`1`/`0`) |
+| `data.contact[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
 | `meta.execute_time_ms` | int | execution time in ms |
 | `meta.request_time` | datetime string | request timestamp |
 | `meta.response_time` | datetime string | response timestamp |
@@ -254,7 +420,61 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
     "currency_code": "MYR",
     "isdebtor": "1",
     "iscreditor": "0",
-    "updated": "2026-04-09 10:15:00"
+    "updated": "2026-04-09 10:15:00",
+    "address": [
+      {
+        "address_id": "AD001",
+        "address_name": "HQ",
+        "address_seq": "1",
+        "address_street1": "No 1 Jalan A",
+        "address_street2": "",
+        "address_street3": "",
+        "address_street4": "",
+        "address_postcode": "50450",
+        "address_city": "Kuala Lumpur",
+        "address_area": "AR01",
+        "address_area_code": "KL",
+        "address_area_name": "Kuala Lumpur",
+        "address_country": "MY",
+        "address_country_name": "Malaysia",
+        "address_tel1": "03-12345678",
+        "address_tel2": "",
+        "address_fax": "",
+        "address_desc": "",
+        "isshipment": "1",
+        "isinvoice": "1",
+        "isactive": "1",
+        "updated": "2026-04-09 10:15:00"
+      }
+    ],
+    "contact": [
+      {
+        "contacts_id": "CT001",
+        "contacts_code": "PIC01",
+        "contacts_name": "John Tan",
+        "alternatename": "",
+        "description": "",
+        "greeting": "mr",
+        "email": "john@example.com",
+        "hpno": "0123456789",
+        "hpno2": "",
+        "tel_1": "",
+        "tel_2": "",
+        "fax": "",
+        "department": "Sales",
+        "uid": "",
+        "ic_no": "",
+        "races_id": "R01",
+        "races_code": "CH",
+        "races_name": "Chinese",
+        "gender": "m",
+        "language": "en",
+        "dateofbirth": "",
+        "seqno": "1",
+        "isactive": "1",
+        "updated": "2026-04-09 10:15:00"
+      }
+    ]
   },
   "meta": {
     "execute_time_ms": 8,
