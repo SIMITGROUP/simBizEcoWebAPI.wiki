@@ -279,6 +279,47 @@ curl -G "https://<host>/api/v3/business-partners/industries" \
 ### Request
 `POST /api/v3/business-partners`
 
+Body is required (JSON object with `header` and `line`; `address` and `contact` arrays are supported).
+
+Supported body fields:
+- `header` (common fields):
+  - `organization_id` or `organization_code`
+  - `bpartner_no` (required for create), `bpartner_name` (required for create)
+  - `group_id` or `group_code`
+  - `industry_id` or `industry_code`
+  - `bankname`, `bankaccountno`, `bankaccountname`
+  - `alternatename`, `companyno`, `shortremarks`, `description`, `tooltips`
+  - `gstno`, `registered_date`, `document_date`
+  - `uname`, `pass`, `inchargeperson`, `seqno`, `isactive`
+  - `membergroup_id` or `membergroup_code`
+  - `bp_logo`, `bpartner_ic`, `bp_girobankname`, `bp_girobankaccountno`
+- `line` (common fields):
+  - `currency_code`
+  - `deliveryterm_id` or `deliveryterm_code`
+  - `tax_id` or `tax_code`
+  - `salesterms_id` or `salesterms_code`
+  - `purchaseterms_id` or `purchaseterms_code`
+  - `salespricetag_id` or `salespricetag_code`
+  - `purchasepricetag_id` or `purchasepricetag_code`
+  - `isdebtor`, `iscreditor`
+  - `debtoraccounts_id` or `debtoraccounts_code`
+  - `creditoraccounts_id` or `creditoraccounts_code`
+  - `salesagent_id` or `salesagent_code`
+  - `istransporter`, `isprospect`, `isdealer`, `termcontrol`
+  - `linkorganization_id` or `linkorganization_code`
+  - `linkbranch_id` or `linkbranch_code`
+  - `sell_pricelist`, `sell_pricelist_no`, `purchase_pricelist`, `purchase_pricelist_no`
+  - `purchaselimit`, `saleslimit`
+  - `iscontrolsaleslimit`, `iscontrolsalesterm`, `iscontrolpurchaselimit`, `iscontrolpurchaseterm`
+- `address[]` (optional):
+  - `address_name`, `address_seq`, `address_street1..4`, `address_postcode`, `address_city`
+  - `address_area`, `address_country`, `address_tel1`, `address_tel2`, `address_fax`, `address_desc`
+  - `salesagent_id`, `isshipment`, `isinvoice`, `isactive`, `deliveryterm_id`
+- `contact[]` (optional):
+  - `contacts_code`, `contacts_name`, `alternatename`, `description`, `greeting`
+  - `email`, `hpno`, `hpno2`, `tel_1`, `tel_2`, `fax`, `department`
+  - `uid`, `ic_no`, `races_id` or `races_code`, `gender`, `language`, `dateofbirth`, `seqno`, `isactive`
+
 ### Query Parameters
 None.
 
@@ -328,6 +369,22 @@ curl -X POST "https://<host>/api/v3/business-partners" \
 ## 7) Update Business Partner
 ### Request
 `PATCH /api/v3/business-partners/{id}`
+
+`{id}` is the target business partner id (path parameter).  
+Updated values must be sent in JSON body.
+
+Body is required and must include:
+- `header` object
+- `line` object
+
+Supported body fields:
+- `header`: same supported keys as create section above.
+- `line`: same supported keys as create section above.
+
+Update behavior notes:
+- If `header.bpartner_id` is missing, API auto-fills it from `{id}` path parameter.
+- API can update by `header.bpartner_id` or `header.bpartner_no`; if both are empty, update fails.
+- `address` and `contact` are not processed by current PATCH flow; use BP-specific maintenance flow if address/contact updates are required.
 
 ### Query Parameters
 None.
