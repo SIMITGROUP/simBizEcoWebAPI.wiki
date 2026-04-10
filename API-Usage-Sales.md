@@ -16,20 +16,38 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
+
+### Sales Order
 | Endpoint | Method | Purpose |
 |---|---|---|
 | `/api/v3/sales-orders` | GET | List sales orders |
 | `/api/v3/sales-orders/{id}` | GET | Get sales order by id |
 | `/api/v3/sales-orders` | POST | Create sales order |
 | `/api/v3/sales-orders/{documentNo}/void` | POST | Void sales order by document no |
+
+### Sales Invoice
+| Endpoint | Method | Purpose |
+|---|---|---|
 | `/api/v3/sales-invoices` | GET | List sales invoices |
 | `/api/v3/sales-invoices/{id}` | GET | Get sales invoice by id |
 | `/api/v3/sales-invoices` | POST | Create sales invoice |
 | `/api/v3/sales-invoices/{documentNo}/void` | POST | Void sales invoice by document no |
+
+### Debtor Credit Note
+| Endpoint | Method | Purpose |
+|---|---|---|
 | `/api/v3/debtor-credit-notes` | GET/POST | List or create debtor credit notes |
 | `/api/v3/debtor-credit-notes/{id}` | GET | Get debtor credit note by id |
+
+### Debtor Debit Note
+| Endpoint | Method | Purpose |
+|---|---|---|
 | `/api/v3/debtor-debit-notes` | GET/POST | List or create debtor debit notes |
 | `/api/v3/debtor-debit-notes/{id}` | GET | Get debtor debit note by id |
+
+### Official Receipt
+| Endpoint | Method | Purpose |
+|---|---|---|
 | `/api/v3/official-receipts` | GET/POST | List or create official receipts |
 | `/api/v3/official-receipts/{id}` | GET | Get official receipt by id |
 
