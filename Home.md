@@ -1,4 +1,5 @@
 # SimBiz 6 API V3
+Last Update on 2026-04-10
 
 ## Purpose
 SimBiz 6 API V3 is a new, independent REST API layer for SimBiz 6.
@@ -11,7 +12,14 @@ SimBiz 6 API V3 is a new, independent REST API layer for SimBiz 6.
 - PHP 7.3 + MariaDB 10.11 compatibility
 
 ## Wiki Pages
-- [API Usage Reference](API-Usage-Reference)
+- [API Usage Reference (3rd Party)](API-Usage-Reference)
+- [API Usage - Auth and System](API-Usage-Auth-System)
+- [API Usage - Business Partner](API-Usage-Business-Partner)
+- [API Usage - Sales](API-Usage-Sales)
+- [API Usage - Purchase](API-Usage-Purchase)
+- [API Usage - Inventory](API-Usage-Inventory)
+- [API Usage - Customer Service](API-Usage-Customer-Service)
+- [API Usage - Accounting](API-Usage-Accounting)
 - [Architecture Overview](Architecture-Overview)
 - [API Design Standards](API-Design-Standards)
 - [Module Structure Guide](Module-Structure-Guide)
