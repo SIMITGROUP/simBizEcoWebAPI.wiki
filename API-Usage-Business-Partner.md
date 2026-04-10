@@ -59,11 +59,21 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `organization_code` / `org_code` | string | No | org filter by code |
 
 ### Response Fields
-- `bpartner_id`, `bpartner_no`, `bpartner_name`
-- `group_id`, `group_code`, `group_name`
-- `industry_id`, `industry_code`, `industry_name`
-- `organization_id`, `organization_code`, `organization_name`
-- `currency_code`, `isdebtor`, `iscreditor`, `isactive`, `updated`
+| Field | Type | Notes |
+|---|---|---|
+| `data[]` | array | list of business partner rows |
+| `data[].bpartner_id` | string | business partner id |
+| `data[].bpartner_no` | string | business partner no |
+| `data[].bpartner_name` | string | business partner name |
+| `data[].group_id` / `group_code` / `group_name` | string | group summary |
+| `data[].industry_id` / `industry_code` / `industry_name` | string | industry summary |
+| `data[].organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data[].currency_code` | string | currency code |
+| `data[].isdebtor` / `iscreditor` / `isactive` | string | flag (`1`/`0`) |
+| `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `meta.pagination` | object/null | pagination object or `null` for `all=1` |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -117,7 +127,20 @@ curl -G "https://<host>/api/v3/business-partners" \
 None.
 
 ### Response Fields
-- Same business partner fields as list item, returned as single object.
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | single business partner row |
+| `data.bpartner_id` | string | business partner id |
+| `data.bpartner_no` | string | business partner no |
+| `data.bpartner_name` | string | business partner name |
+| `data.group_id` / `group_code` / `group_name` | string | group summary |
+| `data.industry_id` / `industry_code` / `industry_name` | string | industry summary |
+| `data.organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data.currency_code` | string | currency code |
+| `data.isdebtor` / `iscreditor` | string | flag (`1`/`0`) |
+| `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -164,7 +187,20 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
 None.
 
 ### Response Fields
-- Same business partner fields as get-by-id.
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | single business partner row |
+| `data.bpartner_id` | string | business partner id |
+| `data.bpartner_no` | string | business partner no |
+| `data.bpartner_name` | string | business partner name |
+| `data.group_id` / `group_code` / `group_name` | string | group summary |
+| `data.industry_id` / `industry_code` / `industry_name` | string | industry summary |
+| `data.organization_id` / `organization_code` / `organization_name` | string | organization summary |
+| `data.currency_code` | string | currency code |
+| `data.isdebtor` / `data.iscreditor` | string | flag (`1`/`0`) |
+| `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -214,7 +250,15 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 | `organization_code` / `org_code` | string | No | org filter by code |
 
 ### Response Fields
-- `id`, `code`, `name`, `updated`
+| Field | Type | Notes |
+|---|---|---|
+| `data[]` | array | list of BP group rows |
+| `data[].id` | string | group id |
+| `data[].code` | string | group code |
+| `data[].name` | string | group name |
+| `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -250,7 +294,15 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
 | `organization_code` / `org_code` | string | No | org filter by code |
 
 ### Response Fields
-- `id`, `code`, `name`, `updated`
+| Field | Type | Notes |
+|---|---|---|
+| `data[]` | array | list of BP industry rows |
+| `data[].id` | string | industry id |
+| `data[].code` | string | industry code |
+| `data[].name` | string | industry name |
+| `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -359,7 +411,13 @@ Body Parameters (`contact[]`, optional):
 None.
 
 ### Response Fields
-- `status`, `document_id`, `updated`
+| Field | Type | Notes |
+|---|---|---|
+| `data.status` | string | command status (`OK`) |
+| `data.document_id` | string | created business partner id |
+| `data.updated` | datetime string | empty string in command response |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
@@ -443,7 +501,13 @@ Update behavior notes:
 None.
 
 ### Response Fields
-- `status`, `document_id`, `updated`
+| Field | Type | Notes |
+|---|---|---|
+| `data.status` | string | command status (`OK`) |
+| `data.document_id` | string | updated business partner id |
+| `data.updated` | datetime string | empty string in command response |
+| `meta.execute_time_ms` | int | execution time in ms |
+| `meta.request_time` / `meta.response_time` | datetime string | request/response timestamp |
 
 ### Example cURL
 ```bash
