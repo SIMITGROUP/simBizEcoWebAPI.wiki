@@ -21,15 +21,15 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 - In all-records mode, `meta.pagination` can be `null`.
 
 ## Endpoint Summary
-| No. | Endpoint | Method | Purpose | Topic |
-|---:|---|---|---|---|
-| 1 | `/api/v3/business-partners` | GET | List business partners | [1) List Business Partners](#1-list-business-partners) |
-| 2 | `/api/v3/business-partners/{id}` | GET | Get business partner by id | [2) Get Business Partner by ID](#2-get-business-partner-by-id) |
-| 3 | `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by business partner no | [3) Get Business Partner by No](#3-get-business-partner-by-no) |
-| 4 | `/api/v3/business-partners/groups` | GET | List business partner groups (`id/code/name`) | [4) Reference Lists](#4-reference-lists-groups--industries) |
-| 5 | `/api/v3/business-partners/industries` | GET | List business partner industries (`id/code/name`) | [4) Reference Lists](#4-reference-lists-groups--industries) |
-| 6 | `/api/v3/business-partners` | POST | Create business partner | [5) Create Business Partner](#5-create-business-partner) |
-| 7 | `/api/v3/business-partners/{id}` | PATCH | Update business partner | [6) Update Business Partner](#6-update-business-partner) |
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | [`/api/v3/business-partners`](#1-list-business-partners) | GET | List business partners |
+| 2 | [`/api/v3/business-partners/{id}`](#2-get-business-partner-by-id) | GET | Get business partner by id |
+| 3 | [`/api/v3/business-partners/by-no/{bpartnerNo}`](#3-get-business-partner-by-no) | GET | Get business partner by business partner no |
+| 4 | [`/api/v3/business-partners/groups`](#4-reference-lists-groups--industries) | GET | List business partner groups (`id/code/name`) |
+| 5 | [`/api/v3/business-partners/industries`](#4-reference-lists-groups--industries) | GET | List business partner industries (`id/code/name`) |
+| 6 | [`/api/v3/business-partners`](#5-create-business-partner) | POST | Create business partner |
+| 7 | [`/api/v3/business-partners/{id}`](#6-update-business-partner) | PATCH | Update business partner |
 
 ## 1) List Business Partners
 ### Request
