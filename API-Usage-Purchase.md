@@ -19,16 +19,25 @@ How to get token:
 - `updated_from` and `updated_to`: `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
+### Purchase Invoices
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
 | 1 | [`/api/v3/purchase-invoices`](#1-list-purchase-invoices) | GET | List purchase invoices |
 | 2 | [`/api/v3/purchase-invoices/{id}`](#2-get-purchase-invoice-by-id) | GET | Get purchase invoice by id |
 | 3 | [`/api/v3/purchase-invoices`](#3-create-purchase-invoice) | POST | Create purchase invoice |
-| 4 | [`/api/v3/payment-vouchers`](#4-list-payment-vouchers) | GET | List payment vouchers |
-| 5 | [`/api/v3/payment-vouchers/{id}`](#5-get-payment-voucher-by-id) | GET | Get payment voucher by id |
-| 6 | [`/api/v3/payment-vouchers`](#6-create-payment-voucher) | POST | Create payment voucher |
-| 7 | [`/api/v3/payment-vouchers/{documentNo}/void`](#7-void-payment-voucher) | POST | Void payment voucher |
-| 8 | [`/api/v3/purchase-documents/{type}/{documentNo}`](#8-purchase-document-lookup-by-type-no) | GET | Lookup purchase document by type+no |
+
+### Payment Vouchers
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | [`/api/v3/payment-vouchers`](#4-list-payment-vouchers) | GET | List payment vouchers |
+| 2 | [`/api/v3/payment-vouchers/{id}`](#5-get-payment-voucher-by-id) | GET | Get payment voucher by id |
+| 3 | [`/api/v3/payment-vouchers`](#6-create-payment-voucher) | POST | Create payment voucher |
+| 4 | [`/api/v3/payment-vouchers/{documentNo}/void`](#7-void-payment-voucher) | POST | Void payment voucher |
+
+### Document Lookup
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | [`/api/v3/purchase-documents/{type}/{documentNo}`](#8-purchase-document-lookup-by-type-no) | GET | Lookup purchase document by type+no |
 
 ## 1) List Purchase Invoices
 ### Request
