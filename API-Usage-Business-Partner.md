@@ -21,15 +21,15 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 - In all-records mode, `meta.pagination` can be `null`.
 
 ## Endpoint Summary
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/v3/business-partners` | GET | List business partners |
-| `/api/v3/business-partners/{id}` | GET | Get business partner by id |
-| `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by business partner no |
-| `/api/v3/business-partners/groups` | GET | List business partner groups (`id/code/name`) |
-| `/api/v3/business-partners/industries` | GET | List business partner industries (`id/code/name`) |
-| `/api/v3/business-partners` | POST | Create business partner |
-| `/api/v3/business-partners/{id}` | PATCH | Update business partner |
+| No. | Endpoint | Method | Purpose | Topic |
+|---:|---|---|---|---|
+| 1 | `/api/v3/business-partners` | GET | List business partners | [1) List Business Partners](#1-list-business-partners) |
+| 2 | `/api/v3/business-partners/{id}` | GET | Get business partner by id | [2) Get Business Partner by ID](#2-get-business-partner-by-id) |
+| 3 | `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by business partner no | [3) Get Business Partner by No](#3-get-business-partner-by-no) |
+| 4 | `/api/v3/business-partners/groups` | GET | List business partner groups (`id/code/name`) | [4) Reference Lists](#4-reference-lists-groups--industries) |
+| 5 | `/api/v3/business-partners/industries` | GET | List business partner industries (`id/code/name`) | [4) Reference Lists](#4-reference-lists-groups--industries) |
+| 6 | `/api/v3/business-partners` | POST | Create business partner | [5) Create Business Partner](#5-create-business-partner) |
+| 7 | `/api/v3/business-partners/{id}` | PATCH | Update business partner | [6) Update Business Partner](#6-update-business-partner) |
 
 ## 1) List Business Partners
 ### Request
@@ -45,6 +45,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
 | `bpartner_name` | string | No | partial name |
+| `group_id` | string | No | exact group id |
+| `group_code` | string | No | exact group code |
+| `industry_id` | string | No | exact industry id |
+| `industry_code` | string | No | exact industry code |
 | `alternate_name` / `alternatename` | string | No | partial alternate name |
 | `company_no` / `companyno` | string | No | partial company no |
 | `currency_code` | string | No | exact currency |
@@ -62,6 +66,7 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `bpartner_id`, `bpartner_no`, `bpartner_name` | identity |
 | `alternatename`, `isactive`, `updated` | profile/status |
 | `group_id`, `group_code`, `group_name` | group summary |
+| `industry_id`, `industry_code`, `industry_name` | industry summary |
 | `organization_id`, `organization_code`, `organization_name` | org summary |
 | `currency_code`, `isdebtor`, `iscreditor` | finance flags |
 
@@ -89,6 +94,9 @@ curl -G "https://<host>/api/v3/business-partners" \
       "group_id": "1-1-10",
       "group_code": "CUST",
       "group_name": "Customer",
+      "industry_id": "1-1-20",
+      "industry_code": "TRD",
+      "industry_name": "Trading",
       "organization_id": "1",
       "organization_code": "BHH",
       "organization_name": "BHH Main",
@@ -118,6 +126,7 @@ curl -G "https://<host>/api/v3/business-partners" \
 - Includes master identity and profile summary:
   - `bpartner_id`, `bpartner_no`, `bpartner_name`
   - `group_id`, `group_code`, `group_name`
+  - `industry_id`, `industry_code`, `industry_name`
   - `organization_id`, `organization_code`, `organization_name`
   - `currency_code`, `isdebtor`, `iscreditor`
 
