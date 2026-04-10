@@ -21,17 +21,13 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 ## Endpoint Summary
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/inventory/items` | GET | List inventory items |
-| 2 | `/api/v3/inventory/items/{id}` | GET | Get item by id |
-| 3 | `/api/v3/inventory/items/by-code/{itemCode}` | GET | Get item by code |
-| 4 | `/api/v3/inventory/items/by-barcode/{barcode}` | GET | Get item by barcode |
-| 5 | `/api/v3/inventory/items/count` | GET | Get item count |
-| 6 | `/api/v3/inventory/items/{id}/purchase-list` | GET | Get item purchase history |
-| 7 | `/api/v3/inventory/reports/stock` | GET | Get stock report |
-| 8 | `/api/v3/inventory/stocks/by-location` | GET | Get stock by location |
-| 9 | `/api/v3/inventory/reference-data/{resource}` | GET | Get reference lists |
-| 10 | `/api/v3/inventory/items` | POST | Create item |
-| 11 | `/api/v3/inventory/items/{id}` | PATCH | Update item |
+| 1 | [`/api/v3/inventory/items`](#1-list-inventory-items) | GET | List inventory items |
+| 2 | [`/api/v3/inventory/items/{id}`](#2-get-item-by-id) | GET | Get item by id |
+| 3 | [`/api/v3/inventory/items/by-code/{itemCode}`](#3-get-item-by-code) | GET | Get item by code |
+| 4 | [`/api/v3/inventory/items/by-barcode/{barcode}`](#4-get-item-by-barcode) | GET | Get item by barcode |
+| 5 | [`/api/v3/inventory/reference-data/{resource}`](#5-reference-data) | GET | Get reference lists |
+| 6 | [`/api/v3/inventory/items`](#6-create-item) | POST | Create item |
+| 7 | [`/api/v3/inventory/items/{id}`](#7-update-item) | PATCH | Update item |
 
 ## 1) List Inventory Items
 ### Request
@@ -577,224 +573,7 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
 }
 ```
 
-## 5) Item Count
-### Request
-`GET /api/v3/inventory/items/count`
-
-### Query Parameters
-Same as `GET /api/v3/inventory/items`.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `rowcount`, `updated`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/inventory/items/count" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "rowcount": 128,
-    "updated": ""
-  },
-  "meta": {
-    "execute_time_ms": 9,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 6) Item Purchase List
-### Request
-`GET /api/v3/inventory/items/{id}/purchase-list`
-
-### Query Parameters
-| Parameter | Type | Required | Notes |
-|---|---|---|---|
-| `updated_from` | datetime | No | updated range start |
-| `updated_to` | datetime | No | updated range end |
-| `organization_id` | string | No |
-| `org_id` | string | No |
-| `organization_code` | string | No |
-| `org_code` | string | No |
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `document_type`, `document_date`, `document_status`
-- `documentline_id`, `item_id`, `item_code`, `item_name`, `quantity`, `uom_code`
-- `bpartner_id`, `bpartner_no`, `bpartner_name`, `updated`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/inventory/items/1-1-10/purchase-list" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": [
-    {
-      "document_id": "1-1-9001",
-      "document_no": "PI000123",
-      "document_type": "PI",
-      "document_date": "2026-04-09",
-      "document_status": "CO",
-      "documentline_id": "1-1-9001-1",
-      "item_id": "1-1-10",
-      "item_code": "ITEM001",
-      "item_name": "Sample Item",
-      "quantity": "10.0000",
-      "uom_code": "PCS",
-      "bpartner_id": "1-1-1",
-      "bpartner_no": "BP0001",
-      "bpartner_name": "ABC Supplier",
-      "updated": "2026-04-09 11:00:00"
-    }
-  ],
-  "meta": {
-    "execute_time_ms": 13,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 7) Stock Report
-### Request
-`GET /api/v3/inventory/reports/stock`
-
-### Query Parameters
-Same filter set as `GET /api/v3/inventory/items`.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `item_id/code/name`, `category_id/code/name`, `brand_id/code/name`, `type_id/code/name`
-- `uom_id/code/name`, `organization_id/code/name`, `basequantity`, `updated`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/inventory/reports/stock" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": [
-    {
-      "item_id": "1-1-10",
-      "item_code": "ITEM001",
-      "item_name": "Sample Item",
-      "basequantity": "25.0000",
-      "uom_code": "PCS",
-      "organization_id": "1",
-      "organization_code": "BHH",
-      "organization_name": "BHH",
-      "updated": "2026-04-09 09:30:00"
-    }
-  ],
-  "meta": {
-    "execute_time_ms": 14,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 8) Stocks by Location
-### Request
-`GET /api/v3/inventory/stocks/by-location`
-
-### Query Parameters
-| Parameter | Type | Required | Notes |
-|---|---|---|---|
-| `branch_id` | string | No | branch filter |
-| `item_codes` | string | No | comma-separated item codes |
-| `separate_location` | int/string | No | `1` to split by location |
-| `updated_from` | datetime | No | updated range start |
-| `updated_to` | datetime | No | updated range end |
-| `organization_id` | string | No |
-| `org_id` | string | No |
-| `organization_code` | string | No |
-| `org_code` | string | No |
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `item_id/code/name`, `location_id/code/name`
-- `uom_id/code/name`, `basequantity`
-- `organization_id/code/name`, `updated`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/inventory/stocks/by-location" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH" \
-  --data-urlencode "separate_location=1"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": [
-    {
-      "item_id": "1-1-10",
-      "item_code": "ITEM001",
-      "item_name": "Sample Item",
-      "location_id": "1-1-500",
-      "location_code": "MAIN",
-      "location_name": "Main Store",
-      "basequantity": "12.0000",
-      "uom_id": "1-1-400",
-      "uom_code": "PCS",
-      "uom_name": "Pieces",
-      "organization_id": "1",
-      "organization_code": "BHH",
-      "organization_name": "BHH",
-      "updated": "2026-04-09 09:30:00"
-    }
-  ],
-  "meta": {
-    "execute_time_ms": 16,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 9) Reference Data
+## 5) Reference Data
 ### Request
 `GET /api/v3/inventory/reference-data/{resource}`
 
@@ -837,7 +616,7 @@ curl -G "https://<host>/api/v3/inventory/reference-data/categories" \
 }
 ```
 
-## 10) Create Item
+## 6) Create Item
 ### Request
 `POST /api/v3/inventory/items`
 
@@ -917,7 +696,7 @@ curl -X POST "https://<host>/api/v3/inventory/items" \
 }
 ```
 
-## 11) Update Item
+## 7) Update Item
 ### Request
 `PATCH /api/v3/inventory/items/{id}`
 
