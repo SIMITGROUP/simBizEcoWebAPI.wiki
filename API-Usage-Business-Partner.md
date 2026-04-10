@@ -20,6 +20,12 @@ Token endpoint:
 For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
 
+## Pagination and All-Records Mode
+- Standard list mode: use `page` + `per_page`.
+- Optional all-records mode: `all=1` or `paginate=0`.
+- For all-records mode, still pass `organization_id/org_code` and preferably `updated_from/updated_to`.
+- Server may enforce a hard cap (recommended `5000` rows).
+
 ## Endpoint Summary
 | Endpoint | Method | Purpose |
 |---|---|---|
@@ -44,6 +50,7 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
+| `all` / `paginate` | string | No | `all=1` or `paginate=0` to request non-paginated response |
 | `q` | string | No | search by no/name/alternate/company |
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
