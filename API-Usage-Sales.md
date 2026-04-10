@@ -19,25 +19,42 @@ How to get token:
 - `updated_from` and `updated_to`: `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
+### Sales Orders
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
 | 1 | `/api/v3/sales-orders` | GET | List sales orders |
 | 2 | `/api/v3/sales-orders/{id}` | GET | Get sales order by id |
 | 3 | `/api/v3/sales-orders` | POST | Create sales order |
 | 4 | `/api/v3/sales-orders/{documentNo}/void` | POST | Void sales order |
-| 5 | `/api/v3/sales-invoices` | GET | List sales invoices |
-| 6 | `/api/v3/sales-invoices/{id}` | GET | Get sales invoice by id |
-| 7 | `/api/v3/sales-invoices` | POST | Create sales invoice |
-| 8 | `/api/v3/sales-invoices/{documentNo}/void` | POST | Void sales invoice |
-| 9 | `/api/v3/debtor-credit-notes` | GET | List debtor credit notes |
-| 10 | `/api/v3/debtor-credit-notes/{id}` | GET | Get debtor credit note by id |
-| 11 | `/api/v3/debtor-credit-notes` | POST | Create debtor credit note |
-| 12 | `/api/v3/debtor-debit-notes` | GET | List debtor debit notes |
-| 13 | `/api/v3/debtor-debit-notes/{id}` | GET | Get debtor debit note by id |
-| 14 | `/api/v3/debtor-debit-notes` | POST | Create debtor debit note |
-| 15 | `/api/v3/official-receipts` | GET | List official receipts |
-| 16 | `/api/v3/official-receipts/{id}` | GET | Get official receipt by id |
-| 17 | `/api/v3/official-receipts` | POST | Create official receipt |
+
+### Sales Invoices
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | `/api/v3/sales-invoices` | GET | List sales invoices |
+| 2 | `/api/v3/sales-invoices/{id}` | GET | Get sales invoice by id |
+| 3 | `/api/v3/sales-invoices` | POST | Create sales invoice |
+| 4 | `/api/v3/sales-invoices/{documentNo}/void` | POST | Void sales invoice |
+
+### Debtor Credit Notes
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | `/api/v3/debtor-credit-notes` | GET | List debtor credit notes |
+| 2 | `/api/v3/debtor-credit-notes/{id}` | GET | Get debtor credit note by id |
+| 3 | `/api/v3/debtor-credit-notes` | POST | Create debtor credit note |
+
+### Debtor Debit Notes
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | `/api/v3/debtor-debit-notes` | GET | List debtor debit notes |
+| 2 | `/api/v3/debtor-debit-notes/{id}` | GET | Get debtor debit note by id |
+| 3 | `/api/v3/debtor-debit-notes` | POST | Create debtor debit note |
+
+### Official Receipts
+| No. | Endpoint | Method | Purpose |
+|---:|---|---|---|
+| 1 | `/api/v3/official-receipts` | GET | List official receipts |
+| 2 | `/api/v3/official-receipts/{id}` | GET | Get official receipt by id |
+| 3 | `/api/v3/official-receipts` | POST | Create official receipt |
 
 ## 1) List Sales Orders
 ### Request
@@ -48,18 +65,23 @@ How to get token:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` / `paginate` | string | No | `all=1` or `paginate=0` |
+| `all` | string | No |
+| `paginate` | string | No |
 | `q` | string | No | search by document no/ref no/BP no/BP name |
 | `document_id` | string | No | exact document id |
 | `document_no` | string | No | exact document no |
 | `document_refno` | string | No | exact reference no |
 | `document_status` | string | No | exact status |
-| `branch_id` / `branch_code` | string | No | branch filter |
-| `bpartner_id` / `bpartner_no` | string | No | exact business partner filter |
+| `branch_id` | string | No |
+| `branch_code` | string | No |
+| `bpartner_id` | string | No |
+| `bpartner_no` | string | No |
 | `bpartner_name` | string | No | partial BP name |
 | `currency_code` | string | No | exact currency code |
-| `date_from` / `date_to` | date | No | document date range |
-| `updated_from` / `updated_to` | datetime | No | updated range |
+| `date_from` | date | No |
+| `date_to` | date | No |
+| `updated_from` | datetime | No |
+| `updated_to` | datetime | No |
 | `organization_id/org_id` or `organization_code/org_code` | string | No | org filter |
 
 ### Response Fields
@@ -148,20 +170,7 @@ curl -G "https://<host>/api/v3/sales-orders" \
       "organization_id": "1",
       "organization_code": "BHH",
       "q": "SO0001",
-      "document_id": "",
-      "document_no": "",
-      "document_refno": "",
-      "document_status": "CO",
-      "branch_id": "",
-      "branch_code": "",
-      "bpartner_id": "",
-      "bpartner_no": "",
-      "bpartner_name": "",
-      "currency_code": "",
-      "date_from": "",
-      "date_to": "",
-      "updated_from": "",
-      "updated_to": ""
+      "document_status": "CO"
     },
     "pagination": null,
     "execute_time_ms": 18,
@@ -296,13 +305,16 @@ Body Parameters:
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
 | `headerarr` | Yes | object | document header |
-| `headerarr.organization_id` / `headerarr.organization_code` | No | valid org id/code | token org fallback |
+| `headerarr.organization_id` | No | valid org id/code |
+| `headerarr.organization_code` | No | valid org id/code |
 | `headerarr.document_date` | No | `YYYY-MM-DD` | optional |
 | `headerarr.document_status` | No | valid status code (`D`, `CO`, etc.) | optional |
-| `headerarr.bpartner_id` / `headerarr.bpartner_no` | No | valid id/no | partner reference |
+| `headerarr.bpartner_id` | No | valid id/no |
+| `headerarr.bpartner_no` | No | valid id/no |
 | `headerarr.currency_code` | No | valid currency code | optional |
 | `linearr` | Yes | array | minimum 1 row recommended |
-| `linearr[].item_id` / `linearr[].item_code` | No | valid id/code | item reference |
+| `linearr[].item_id` | No | valid id/code |
+| `linearr[].item_code` | No | valid id/code |
 | `linearr[].quantity` | No | decimal string > 0 | quantity |
 | `linearr[].uom_code` | No | valid UOM code | optional |
 | `linearr[].unitprice` | No | decimal string >= 0 | unit price |
@@ -372,7 +384,8 @@ Body is supported (JSON).
 Body Parameters:
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
-| `organization_id` / `organization_code` | No | valid org id/code | token org fallback |
+| `organization_id` | No | valid org id/code |
+| `organization_code` | No | valid org id/code |
 | `document_reason` | No | string | void reason/audit note |
 
 ### Query Parameters
@@ -529,7 +542,8 @@ Body is supported (JSON).
 Body Parameters:
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
-| `organization_id` / `organization_code` | No | valid org id/code | token org fallback |
+| `organization_id` | No | valid org id/code |
+| `organization_code` | No | valid org id/code |
 | `document_reason` | No | string | void reason/audit note |
 
 ### Query Parameters
