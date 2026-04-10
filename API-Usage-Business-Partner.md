@@ -11,6 +11,9 @@ Required headers:
 - `Authorization: Bearer <token>`
 - `x-uid: <uid>`
 
+How to get token:
+- [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
+
 ## Date-Time Format
 For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
