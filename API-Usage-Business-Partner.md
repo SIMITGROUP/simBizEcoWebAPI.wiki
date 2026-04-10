@@ -279,46 +279,81 @@ curl -G "https://<host>/api/v3/business-partners/industries" \
 ### Request
 `POST /api/v3/business-partners`
 
-Body is required (JSON object with `header` and `line`; `address` and `contact` arrays are supported).
+Body is required (JSON object with `header` and `line`).
 
-Supported body fields:
-- `header` (common fields):
-  - `organization_id` or `organization_code`
-  - `bpartner_no` (required for create), `bpartner_name` (required for create)
-  - `group_id` or `group_code`
-  - `industry_id` or `industry_code`
-  - `bankname`, `bankaccountno`, `bankaccountname`
-  - `alternatename`, `companyno`, `shortremarks`, `description`, `tooltips`
-  - `gstno`, `registered_date`, `document_date`
-  - `uname`, `pass`, `inchargeperson`, `seqno`, `isactive`
-  - `membergroup_id` or `membergroup_code`
-  - `bp_logo`, `bpartner_ic`, `bp_girobankname`, `bp_girobankaccountno`
-- `line` (common fields):
-  - `currency_code`
-  - `deliveryterm_id` or `deliveryterm_code`
-  - `tax_id` or `tax_code`
-  - `salesterms_id` or `salesterms_code`
-  - `purchaseterms_id` or `purchaseterms_code`
-  - `salespricetag_id` or `salespricetag_code`
-  - `purchasepricetag_id` or `purchasepricetag_code`
-  - `isdebtor`, `iscreditor`
-  - `debtoraccounts_id` or `debtoraccounts_code`
-  - `creditoraccounts_id` or `creditoraccounts_code`
-  - `salesagent_id` or `salesagent_code`
-  - `istransporter`, `isprospect`, `isdealer`, `termcontrol`
-  - `linkorganization_id` or `linkorganization_code`
-  - `linkbranch_id` or `linkbranch_code`
-  - `sell_pricelist`, `sell_pricelist_no`, `purchase_pricelist`, `purchase_pricelist_no`
-  - `purchaselimit`, `saleslimit`
-  - `iscontrolsaleslimit`, `iscontrolsalesterm`, `iscontrolpurchaselimit`, `iscontrolpurchaseterm`
-- `address[]` (optional):
-  - `address_name`, `address_seq`, `address_street1..4`, `address_postcode`, `address_city`
-  - `address_area`, `address_country`, `address_tel1`, `address_tel2`, `address_fax`, `address_desc`
-  - `salesagent_id`, `isshipment`, `isinvoice`, `isactive`, `deliveryterm_id`
-- `contact[]` (optional):
-  - `contacts_code`, `contacts_name`, `alternatename`, `description`, `greeting`
-  - `email`, `hpno`, `hpno2`, `tel_1`, `tel_2`, `fax`, `department`
-  - `uid`, `ic_no`, `races_id` or `races_code`, `gender`, `language`, `dateofbirth`, `seqno`, `isactive`
+Body Parameters (root):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `header` | Yes | object | header payload |
+| `line` | Yes | object | line payload |
+| `address` | No | array | optional address rows |
+| `contact` | No | array | optional contact rows |
+
+Body Parameters (`header`):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `header.organization_id` | No | valid organization id | use id or code |
+| `header.organization_code` | No | valid organization code | use id or code |
+| `header.bpartner_no` | Yes | non-empty string | unique partner number |
+| `header.bpartner_name` | Yes | non-empty string | partner display name |
+| `header.group_id` / `header.group_code` | No | valid group id/code | if code provided, must exist |
+| `header.industry_id` / `header.industry_code` | No | valid industry id/code | if code provided, must exist |
+| `header.isactive` | No | `1` or `0` | default from server if omitted |
+| `header.registered_date` | No | `YYYY-MM-DD` | optional |
+| `header.document_date` | No | `YYYY-MM-DD` | optional |
+| `header.gstno` | No | string | optional |
+| `header.companyno` | No | string | optional |
+| `header.alternatename` | No | string | optional |
+| `header.bankname` / `header.bankaccountno` / `header.bankaccountname` | No | string | optional |
+| `header.shortremarks` / `header.description` / `header.tooltips` | No | string | optional |
+| `header.uname` / `header.pass` | No | string | optional |
+| `header.inchargeperson` | No | string | optional |
+| `header.seqno` | No | integer string | optional |
+| `header.membergroup_id` / `header.membergroup_code` | No | valid member group id/code | if code provided, must exist |
+
+Body Parameters (`line`):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `line.currency_code` | Yes | valid currency code | example `MYR` |
+| `line.isdebtor` | No | `1` or `0` | debtor flag |
+| `line.iscreditor` | No | `1` or `0` | creditor flag |
+| `line.deliveryterm_id` / `line.deliveryterm_code` | No | valid id/code | optional |
+| `line.tax_id` / `line.tax_code` | No | valid id/code | optional |
+| `line.salesterms_id` / `line.salesterms_code` | No | valid id/code | optional |
+| `line.purchaseterms_id` / `line.purchaseterms_code` | No | valid id/code | optional |
+| `line.salespricetag_id` / `line.salespricetag_code` | No | valid id/code | optional |
+| `line.purchasepricetag_id` / `line.purchasepricetag_code` | No | valid id/code | optional |
+| `line.debtoraccounts_id` / `line.debtoraccounts_code` | No | valid id/code | optional |
+| `line.creditoraccounts_id` / `line.creditoraccounts_code` | No | valid id/code | optional |
+| `line.salesagent_id` / `line.salesagent_code` | No | valid id/code | optional |
+| `line.istransporter` / `line.isprospect` / `line.isdealer` | No | `1` or `0` | optional flags |
+| `line.termcontrol` | No | `1` or `0` | optional |
+| `line.linkorganization_id` / `line.linkorganization_code` | No | valid id/code | optional |
+| `line.linkbranch_id` / `line.linkbranch_code` | No | valid id/code | optional |
+| `line.purchaselimit` / `line.saleslimit` | No | decimal string | optional |
+| `line.iscontrolsaleslimit` / `line.iscontrolsalesterm` / `line.iscontrolpurchaselimit` / `line.iscontrolpurchaseterm` | No | `1` or `0` | optional flags |
+
+Body Parameters (`address[]`, optional):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `address[].address_name` | No | string | label |
+| `address[].address_seq` | No | integer string | sequence |
+| `address[].address_street1..4` | No | string | street lines |
+| `address[].address_postcode` / `address[].address_city` | No | string | location |
+| `address[].address_area` / `address[].address_country` | No | valid code/id | optional |
+| `address[].address_tel1` / `address[].address_tel2` / `address[].address_fax` | No | string | contact |
+| `address[].isshipment` / `address[].isinvoice` / `address[].isactive` | No | `1` or `0` | flags |
+
+Body Parameters (`contact[]`, optional):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `contact[].contacts_code` / `contact[].contacts_name` | No | string | contact identity |
+| `contact[].email` | No | email string | optional |
+| `contact[].hpno` / `contact[].hpno2` / `contact[].tel_1` / `contact[].tel_2` / `contact[].fax` | No | string | phone fields |
+| `contact[].greeting` | No | string | e.g. `mr`, `ms` |
+| `contact[].gender` | No | `m` or `f` | optional |
+| `contact[].dateofbirth` | No | `YYYY-MM-DD` | optional |
+| `contact[].isactive` | No | `1` or `0` | optional |
 
 ### Query Parameters
 None.
@@ -373,13 +408,31 @@ curl -X POST "https://<host>/api/v3/business-partners" \
 `{id}` is the target business partner id (path parameter).  
 Updated values must be sent in JSON body.
 
-Body is required and must include:
-- `header` object
-- `line` object
+Body Parameters (root):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `header` | Yes | object | header payload |
+| `line` | Yes | object | line payload |
 
-Supported body fields:
-- `header`: same supported keys as create section above.
-- `line`: same supported keys as create section above.
+Body Parameters (`header`):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `header.bpartner_id` | No | valid business partner id | auto-filled from path `{id}` if omitted |
+| `header.bpartner_no` | No | valid partner no | can be used for matching if id not supplied |
+| `header.bpartner_name` | No | non-empty string | update partner name |
+| `header.group_id` / `header.group_code` | No | valid group id/code | optional |
+| `header.industry_id` / `header.industry_code` | No | valid industry id/code | optional |
+| `header.isactive` | No | `1` or `0` | active flag |
+| `header.organization_id` / `header.organization_code` | No | valid org id/code | optional |
+| other `header` fields from create section | No | same accepted values | optional updates |
+
+Body Parameters (`line`):
+| Field | Required | Accepted Value / Format | Notes |
+|---|---|---|---|
+| `line.currency_code` | Yes | valid currency code | required by current update flow |
+| `line.isdebtor` / `line.iscreditor` | No | `1` or `0` | optional |
+| id/code pair fields in create section | No | valid id/code | optional |
+| limit/control fields in create section | No | decimal / `1` or `0` | optional |
 
 Update behavior notes:
 - If `header.bpartner_id` is missing, API auto-fills it from `{id}` path parameter.
