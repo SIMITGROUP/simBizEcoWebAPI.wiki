@@ -22,39 +22,39 @@ How to get token:
 ### Sales Orders
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/sales-orders` | GET | List sales orders |
-| 2 | `/api/v3/sales-orders/{id}` | GET | Get sales order by id |
-| 3 | `/api/v3/sales-orders` | POST | Create sales order |
-| 4 | `/api/v3/sales-orders/{documentNo}/void` | POST | Void sales order |
+| 1 | [`/api/v3/sales-orders`](#1-list-sales-orders) | GET | List sales orders |
+| 2 | [`/api/v3/sales-orders/{id}`](#2-get-sales-order-by-id) | GET | Get sales order by id |
+| 3 | [`/api/v3/sales-orders`](#3-create-sales-order) | POST | Create sales order |
+| 4 | [`/api/v3/sales-orders/{documentNo}/void`](#4-void-sales-order) | POST | Void sales order |
 
 ### Sales Invoices
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/sales-invoices` | GET | List sales invoices |
-| 2 | `/api/v3/sales-invoices/{id}` | GET | Get sales invoice by id |
-| 3 | `/api/v3/sales-invoices` | POST | Create sales invoice |
-| 4 | `/api/v3/sales-invoices/{documentNo}/void` | POST | Void sales invoice |
+| 1 | [`/api/v3/sales-invoices`](#5-list-sales-invoices) | GET | List sales invoices |
+| 2 | [`/api/v3/sales-invoices/{id}`](#6-get-sales-invoice-by-id) | GET | Get sales invoice by id |
+| 3 | [`/api/v3/sales-invoices`](#7-create-sales-invoice) | POST | Create sales invoice |
+| 4 | [`/api/v3/sales-invoices/{documentNo}/void`](#8-void-sales-invoice) | POST | Void sales invoice |
 
 ### Debtor Credit Notes
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/debtor-credit-notes` | GET | List debtor credit notes |
-| 2 | `/api/v3/debtor-credit-notes/{id}` | GET | Get debtor credit note by id |
-| 3 | `/api/v3/debtor-credit-notes` | POST | Create debtor credit note |
+| 1 | [`/api/v3/debtor-credit-notes`](#9-list-debtor-credit-notes) | GET | List debtor credit notes |
+| 2 | [`/api/v3/debtor-credit-notes/{id}`](#10-get-debtor-credit-note-by-id) | GET | Get debtor credit note by id |
+| 3 | [`/api/v3/debtor-credit-notes`](#11-create-debtor-credit-note) | POST | Create debtor credit note |
 
 ### Debtor Debit Notes
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/debtor-debit-notes` | GET | List debtor debit notes |
-| 2 | `/api/v3/debtor-debit-notes/{id}` | GET | Get debtor debit note by id |
-| 3 | `/api/v3/debtor-debit-notes` | POST | Create debtor debit note |
+| 1 | [`/api/v3/debtor-debit-notes`](#12-list-debtor-debit-notes) | GET | List debtor debit notes |
+| 2 | [`/api/v3/debtor-debit-notes/{id}`](#13-get-debtor-debit-note-by-id) | GET | Get debtor debit note by id |
+| 3 | [`/api/v3/debtor-debit-notes`](#14-create-debtor-debit-note) | POST | Create debtor debit note |
 
 ### Official Receipts
 | No. | Endpoint | Method | Purpose |
 |---:|---|---|---|
-| 1 | `/api/v3/official-receipts` | GET | List official receipts |
-| 2 | `/api/v3/official-receipts/{id}` | GET | Get official receipt by id |
-| 3 | `/api/v3/official-receipts` | POST | Create official receipt |
+| 1 | [`/api/v3/official-receipts`](#15-list-official-receipts) | GET | List official receipts |
+| 2 | [`/api/v3/official-receipts/{id}`](#16-get-official-receipt-by-id) | GET | Get official receipt by id |
+| 3 | [`/api/v3/official-receipts`](#17-create-official-receipt) | POST | Create official receipt |
 
 ## 1) List Sales Orders
 ### Request
