@@ -38,7 +38,8 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` / `paginate` | string | No | `all=1` or `paginate=0` |
+| `all` | string | No |
+| `paginate` | string | No |
 | `q` | string | No | broad search by no/name/alternate/company |
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
@@ -47,8 +48,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `group_code` | string | No | exact group code |
 | `industry_id` | string | No | exact industry id |
 | `industry_code` | string | No | exact industry code |
-| `alternate_name` / `alternatename` | string | No | partial alternate name |
-| `company_no` / `companyno` | string | No | partial company no |
+| `alternate_name` | string | No |
+| `alternatename` | string | No |
+| `company_no` | string | No |
+| `companyno` | string | No |
 | `currency_code` | string | No | exact currency |
 | `is_active` | string | No | `1/0/true/false/yes/no` |
 | `is_debtor` | string | No | `1/0/true/false/yes/no` |
@@ -56,8 +59,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
 | `with_details` | string | No | `1/true/yes` to include `address[]` and `contact[]` in list rows |
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -579,8 +584,10 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 ### Query Parameters
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -624,8 +631,10 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
 ### Query Parameters
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
-| `organization_id` / `org_id` | string | No | org filter by id |
-| `organization_code` / `org_code` | string | No | org filter by code |
+| `organization_id` | string | No |
+| `org_id` | string | No |
+| `organization_code` | string | No |
+| `org_code` | string | No |
 
 ### Response Fields
 | Field | Type | Notes |
@@ -853,17 +862,21 @@ Body Parameters (`header`):
 | `header.bpartner_id` | No | valid business partner id | auto-filled from path `{id}` if omitted |
 | `header.bpartner_no` | No | valid partner no | can be used for matching if id not supplied |
 | `header.bpartner_name` | No | non-empty string | update partner name |
-| `header.group_id` / `header.group_code` | No | valid group id/code | optional |
-| `header.industry_id` / `header.industry_code` | No | valid industry id/code | optional |
+| `header.group_id` | No | valid group id/code |
+| `header.group_code` | No | valid group id/code |
+| `header.industry_id` | No | valid industry id/code |
+| `header.industry_code` | No | valid industry id/code |
 | `header.isactive` | No | `1` or `0` | active flag |
-| `header.organization_id` / `header.organization_code` | No | valid org id/code | optional |
+| `header.organization_id` | No | valid org id/code |
+| `header.organization_code` | No | valid org id/code |
 | other `header` fields from create section | No | same accepted values | optional updates |
 
 Body Parameters (`line`):
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
 | `line.currency_code` | Yes | valid currency code | required by current update flow |
-| `line.isdebtor` / `line.iscreditor` | No | `1` or `0` | optional |
+| `line.isdebtor` | No | `1` or `0` |
+| `line.iscreditor` | No | `1` or `0` |
 | id/code pair fields in create section | No | valid id/code | optional |
 | limit/control fields in create section | No | decimal / `1` or `0` | optional |
 
