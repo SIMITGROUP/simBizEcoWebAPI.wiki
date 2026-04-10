@@ -1,5 +1,3 @@
-# API Usage - Business Partner
-
 ## Purpose
 This page explains how third-party systems should call Business Partner APIs in SimBiz 6 API V3.
 
@@ -13,9 +11,6 @@ Required headers:
 - `Authorization: Bearer <token>`
 - `x-uid: <uid>`
 
-Token endpoint:
-- `POST /api/v3/token` (see `API-Usage-Auth-System.md`)
-
 ## Date-Time Format
 For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
@@ -23,8 +18,7 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 ## Pagination and All-Records Mode
 - Standard list mode: use `page` + `per_page`.
 - Optional all-records mode: `all=1` or `paginate=0`.
-- For all-records mode, still pass `organization_id/org_code` and preferably `updated_from/updated_to`.
-- Server may enforce a hard cap (recommended `5000` rows).
+- In all-records mode, `meta.pagination` can be `null`.
 
 ## Endpoint Summary
 | Endpoint | Method | Purpose |
@@ -32,14 +26,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `/api/v3/business-partners` | GET | List business partners |
 | `/api/v3/business-partners/{id}` | GET | Get business partner by id |
 | `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by business partner no |
+| `/api/v3/business-partners/groups` | GET | List business partner groups (`id/code/name`) |
+| `/api/v3/business-partners/industries` | GET | List business partner industries (`id/code/name`) |
 | `/api/v3/business-partners` | POST | Create business partner |
 | `/api/v3/business-partners/{id}` | PATCH | Update business partner |
-
-## Response Pattern
-- List endpoints return `data` as an array and `meta.pagination`.
-- Detail endpoints return `data` as one object and `meta` as an empty object.
-- Use `/{id}` when you already have internal `bpartner_id`.
-- Use `/by-no/{bpartnerNo}` when integration only has business partner number.
 
 ## 1) List Business Partners
 ### Request
@@ -50,8 +40,8 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` / `paginate` | string | No | `all=1` or `paginate=0` to request non-paginated response |
-| `q` | string | No | search by no/name/alternate/company |
+| `all` / `paginate` | string | No | `all=1` or `paginate=0` for non-paginated |
+| `q` | string | No | broad search by no/name/alternate/company |
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
 | `bpartner_name` | string | No | partial name |
@@ -66,7 +56,14 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `organization_id` / `org_id` | string | No | org filter by id |
 | `organization_code` / `org_code` | string | No | org filter by code |
 
-If no organization filter is provided, API uses token org context.
+### Response Fields (Item)
+| Field | Notes |
+|---|---|
+| `bpartner_id`, `bpartner_no`, `bpartner_name` | identity |
+| `alternatename`, `isactive`, `updated` | profile/status |
+| `group_id`, `group_code`, `group_name` | group summary |
+| `organization_id`, `organization_code`, `organization_name` | org summary |
+| `currency_code`, `isdebtor`, `iscreditor` | finance flags |
 
 ### Example cURL
 ```bash
@@ -77,8 +74,7 @@ curl -G "https://<host>/api/v3/business-partners" \
   --data-urlencode "is_debtor=1" \
   --data-urlencode "updated_from=2026-01-01 00:00:00" \
   --data-urlencode "updated_to=2026-12-31 23:59:59" \
-  --data-urlencode "page=1" \
-  --data-urlencode "per_page=20"
+  --data-urlencode "all=1"
 ```
 
 ### Success Response Example
@@ -90,22 +86,20 @@ curl -G "https://<host>/api/v3/business-partners" \
       "bpartner_id": "1-1-1",
       "bpartner_no": "BP0001",
       "bpartner_name": "ABC Trading",
-      "alternatename": "ABC",
-      "isactive": "1",
-      "updated": "2026-04-08 12:30:00",
+      "group_id": "1-1-10",
+      "group_code": "CUST",
+      "group_name": "Customer",
       "organization_id": "1",
       "organization_code": "BHH",
-      "currency_code": "MYR",
-      "isdebtor": "1",
-      "iscreditor": "0"
+      "organization_name": "BHH Main",
+      "currency_code": "MYR"
     }
   ],
   "meta": {
-    "pagination": {
-      "page": 1,
-      "per_page": 20,
-      "total": 1,
-      "total_pages": 1
+    "filters": {
+      "organization_code": "BHH",
+      "is_debtor": "1",
+      "all": "1"
     }
   }
 }
@@ -120,26 +114,18 @@ curl -G "https://<host>/api/v3/business-partners" \
 |---|---|---|
 | `id` | Yes | business partner id |
 
+### Success Response Fields
+- Includes master identity and profile summary:
+  - `bpartner_id`, `bpartner_no`, `bpartner_name`
+  - `group_id`, `group_code`, `group_name`
+  - `organization_id`, `organization_code`, `organization_name`
+  - `currency_code`, `isdebtor`, `iscreditor`
+
 ### Example cURL
 ```bash
 curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
   -H "Authorization: Bearer <token>" \
   -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "bpartner_id": "1-1-1",
-    "bpartner_no": "BP0001",
-    "bpartner_name": "ABC Trading",
-    "organization_id": "1",
-    "organization_code": "BHH"
-  },
-  "meta": {}
-}
 ```
 
 ## 3) Get Business Partner by No
@@ -158,15 +144,45 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
   -H "x-uid: support"
 ```
 
-## 4) Create Business Partner
+## 4) Reference Lists (Groups / Industries)
+### Endpoints
+- `GET /api/v3/business-partners/groups`
+- `GET /api/v3/business-partners/industries`
+
+### Query Parameters
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `organization_id` / `org_id` | string | No | org filter by id |
+| `organization_code` / `org_code` | string | No | org filter by code |
+
+### Response Pattern
+Each endpoint returns array of:
+- `id`
+- `code`
+- `name`
+
+For Chart of Accounts, use Accounting endpoint:
+- `GET /api/v3/accounts`
+
+### Example cURL
+```bash
+curl -G "https://<host>/api/v3/business-partners/groups" \
+  -H "Authorization: Bearer <token>" \
+  -H "x-uid: support" \
+  --data-urlencode "org_code=BHH"
+```
+
+## 5) Create Business Partner
 ### Request
 `POST /api/v3/business-partners`
 
 ### JSON Body
-- `header` (required)
-- `line` (optional)
-- `address` (optional array)
-- `contact` (optional array)
+| Field | Required | Notes |
+|---|---|---|
+| `header` | Yes | header fields |
+| `line` | Yes | line fields |
+| `address` | No | address list |
+| `contact` | No | contact list |
 
 ### Example cURL
 ```bash
@@ -191,13 +207,25 @@ curl -X POST "https://<host>/api/v3/business-partners" \
   }'
 ```
 
-## 5) Update Business Partner
+### Success Response Example
+```json
+{
+  "status": "OK",
+  "data": {
+    "status": "OK",
+    "document_id": "1-1-1"
+  },
+  "meta": {}
+}
+```
+
+## 6) Update Business Partner
 ### Request
 `PATCH /api/v3/business-partners/{id}`
 
 ### Notes
-- Use partial fields for update.
-- `id` path parameter identifies target business partner.
+- `id` path parameter is used as target id.
+- Partial updates are allowed.
 
 ### Example cURL
 ```bash
