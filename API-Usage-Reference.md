@@ -21,8 +21,8 @@ For list filters such as `updated_from` and `updated_to`, use:
 ## API Usage Pages by Module/Topic
 | Page | Scope |
 |---|---|
-| [Postman Collection (Download)](../postman/SimBiz6-API-V3.postman_collection.json) | full API request set for import |
-| [Postman Environment (Download)](../postman/SimBiz6-API-V3.postman_environment.json) | variable template for host/uid/secret/token |
+| [Postman Collection (Download)](../blob/main/postman/SimBiz6-API-V3.postman_collection.json) | full API request set for import |
+| [Postman Environment (Download)](../blob/main/postman/SimBiz6-API-V3.postman_environment.json) | variable template for host/uid/secret/token |
 | [API-Usage-Auth-System](API-Usage-Auth-System) | token and health |
 | [API-Usage-Business-Partner](API-Usage-Business-Partner) | business partner master data |
 | [API-Usage-Sales](API-Usage-Sales) | sales documents |
