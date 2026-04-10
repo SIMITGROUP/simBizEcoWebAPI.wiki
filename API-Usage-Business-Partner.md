@@ -1,5 +1,3 @@
-# API Usage - Business Partner
-
 ## Purpose
 This page explains how third-party systems should call Business Partner APIs in SimBiz 6 API V3.
 
