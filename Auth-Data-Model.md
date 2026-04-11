@@ -49,9 +49,6 @@ erDiagram
 - `system_api3_token`: purge expired + revoked tokens older than retention policy (for example, 90 days).
 - `system_api3_audit_log`: purge by config (`AUDIT_RETENTION_DAYS`) with archival if required.
 
-## SQL Script
-- Full MariaDB 10.11 create script: `docs/api-version3/sql/system_api3_auth_tables.sql`
-
 ## Migration Safety
 1. Create new `system_api3_*` tables first.
 2. Seed permission catalog and route mappings.
