@@ -19,10 +19,10 @@ SimBiz 6 API V3 is a new, independent REST API layer for SimBiz 6.
 - [API Usage - Sales](API-Usage-Sales)
 - [API Usage - Purchase](API-Usage-Purchase)
 - [API Usage - Inventory](API-Usage-Inventory)
-- [API Usage - Customer Service](API-Usage-Customer-Service)
 - [API Usage - Accounting](API-Usage-Accounting)
 
-### Postman Resource
+### Postman
 - [Postman Collection (Download)](../blob/main/postman/SimBiz6-API-V3.postman_collection.json)
 - [Postman Environment (Download)](../blob/main/postman/SimBiz6-API-V3.postman_environment.json)
 
+- [API App Manage UI (Admin)](API-App-Manage-UI.md)
