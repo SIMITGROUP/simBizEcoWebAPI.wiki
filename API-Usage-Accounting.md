@@ -20,56 +20,56 @@ How to get token:
 
 ## Endpoint Summary
 ### Account Master and Reference
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounts`](#1-list-chart-of-accounts) | GET | List chart of accounts |
-| 2 | [`/api/v3/accounting/reference/currencies`](#2-list-currencies) | GET | List currencies |
-| 3 | [`/api/v3/accounting/reference/countries`](#3-list-countries) | GET | List countries |
-| 4 | [`/api/v3/accounting/reference/accounts`](#4-list-chart-of-accounts-alias) | GET | List chart of accounts (alias) |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounts`](#1-list-chart-of-accounts) | GET | List chart of accounts | `accounting.accounts.read` |
+| 2 | [`/api/v3/accounting/reference/currencies`](#2-list-currencies) | GET | List currencies | `accounting.reference.read` |
+| 3 | [`/api/v3/accounting/reference/countries`](#3-list-countries) | GET | List countries | `accounting.reference.read` |
+| 4 | [`/api/v3/accounting/reference/accounts`](#4-list-chart-of-accounts-alias) | GET | List chart of accounts (alias) | `accounting.accounts.read` |
 
 ### Journal Entries
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/journal-entries`](#5-list-journal-entries) | GET | List journal entries |
-| 2 | [`/api/v3/accounting/journal-entries/{id}`](#6-get-journal-entry-by-id) | GET | Get journal entry by id |
-| 3 | [`/api/v3/accounting/journal-entries`](#7-create-journal-entry) | POST | Create journal entry |
-| 4 | [`/api/v3/accounting/journal-entries/{id}/validate`](#8-validate-journal-entry-action) | POST | Validate journal entry action |
-| 5 | [`/api/v3/accounting/journal-entries/{id}/confirm`](#9-confirm-journal-entry) | POST | Confirm journal entry |
-| 6 | [`/api/v3/accounting/journal-entries/{id}/void`](#10-void-journal-entry) | POST | Void journal entry |
-| 7 | [`/api/v3/accounting/journal-entries/{id}`](#11-delete-journal-entry) | DELETE | Delete journal entry |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/journal-entries`](#5-list-journal-entries) | GET | List journal entries | `accounting.journal-entries.read` |
+| 2 | [`/api/v3/accounting/journal-entries/{id}`](#6-get-journal-entry-by-id) | GET | Get journal entry by id | `accounting.journal-entries.read` |
+| 3 | [`/api/v3/accounting/journal-entries`](#7-create-journal-entry) | POST | Create journal entry | `accounting.journal-entries.create` |
+| 4 | [`/api/v3/accounting/journal-entries/{id}/validate`](#8-validate-journal-entry-action) | POST | Validate journal entry action | `accounting.journal-entries.validate` |
+| 5 | [`/api/v3/accounting/journal-entries/{id}/confirm`](#9-confirm-journal-entry) | POST | Confirm journal entry | `accounting.journal-entries.confirm` |
+| 6 | [`/api/v3/accounting/journal-entries/{id}/void`](#10-void-journal-entry) | POST | Void journal entry | `accounting.journal-entries.void` |
+| 7 | [`/api/v3/accounting/journal-entries/{id}`](#11-delete-journal-entry) | DELETE | Delete journal entry | `accounting.journal-entries.delete` |
 
 ### Official Receipts
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/official-receipts`](#12-list-official-receipts) | GET | List official receipts |
-| 2 | [`/api/v3/accounting/official-receipts/{id}`](#13-get-official-receipt-by-id) | GET | Get official receipt by id |
-| 3 | [`/api/v3/accounting/official-receipts`](#14-create-official-receipt) | POST | Create official receipt |
-| 4 | [`/api/v3/accounting/official-receipts/multi`](#15-create-official-receipts-multi) | POST | Create official receipts in batch |
-| 5 | [`/api/v3/accounting/official-receipts/{id}/void`](#16-void-official-receipt) | POST | Void official receipt |
-| 6 | [`/api/v3/accounting/official-receipts/void-multi`](#17-void-official-receipts-multi) | POST | Void official receipts in batch |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/official-receipts`](#12-list-official-receipts) | GET | List official receipts | `accounting.official-receipts.read` |
+| 2 | [`/api/v3/accounting/official-receipts/{id}`](#13-get-official-receipt-by-id) | GET | Get official receipt by id | `accounting.official-receipts.read` |
+| 3 | [`/api/v3/accounting/official-receipts`](#14-create-official-receipt) | POST | Create official receipt | `accounting.official-receipts.create` |
+| 4 | [`/api/v3/accounting/official-receipts/multi`](#15-create-official-receipts-multi) | POST | Create official receipts in batch | `accounting.official-receipts.create` |
+| 5 | [`/api/v3/accounting/official-receipts/{id}/void`](#16-void-official-receipt) | POST | Void official receipt | `accounting.official-receipts.void` |
+| 6 | [`/api/v3/accounting/official-receipts/void-multi`](#17-void-official-receipts-multi) | POST | Void official receipts in batch | `accounting.official-receipts.void` |
 
 ### Payment Vouchers
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/payment-vouchers`](#18-list-payment-vouchers) | GET | List payment vouchers |
-| 2 | [`/api/v3/accounting/payment-vouchers/{id}`](#19-get-payment-voucher-by-id) | GET | Get payment voucher by id |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/payment-vouchers`](#18-list-payment-vouchers) | GET | List payment vouchers | `accounting.payment-vouchers.read` |
+| 2 | [`/api/v3/accounting/payment-vouchers/{id}`](#19-get-payment-voucher-by-id) | GET | Get payment voucher by id | `accounting.payment-vouchers.read` |
 
 ### Credit Control
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/credit-control/bypass/check`](#20-credit-control-bypass-check) | POST | Validate bypass code |
-| 2 | [`/api/v3/accounting/credit-control/bypass-codes`](#21-credit-control-bypass-codes) | GET | List bypass code options |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/credit-control/bypass/check`](#20-credit-control-bypass-check) | POST | Validate bypass code | `accounting.credit-control.bypass` |
+| 2 | [`/api/v3/accounting/credit-control/bypass-codes`](#21-credit-control-bypass-codes) | GET | List bypass code options | `accounting.credit-control.read` |
 
 ### Reports
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/reports/debtors-aging`](#22-debtors-aging-report) | GET | Debtors aging report |
-| 2 | [`/api/v3/accounting/reports/creditors-aging`](#23-creditors-aging-report) | GET | Creditors aging report |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/reports/debtors-aging`](#22-debtors-aging-report) | GET | Debtors aging report | `accounting.reports.read` |
+| 2 | [`/api/v3/accounting/reports/creditors-aging`](#23-creditors-aging-report) | GET | Creditors aging report | `accounting.reports.read` |
 
 ### Recurring Invoices
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/accounting/recurring-invoices/generate`](#24-recurring-invoice-generation) | POST | Generate recurring invoices |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/accounting/recurring-invoices/generate`](#24-recurring-invoice-generation) | POST | Generate recurring invoices | `accounting.recurring-invoices.generate` |
 
 ## 1) List Chart of Accounts
 ### Request
