@@ -22,6 +22,9 @@ This page explains how third-party systems should authenticate and perform basic
 ### Request
 `POST /api/v3/auth/token`
 
+### Required Permission Scope
+- Not required (client credentials endpoint)
+
 Body is required (JSON).
 
 Body Parameters:
@@ -80,6 +83,9 @@ curl -X POST "https://<host>/api/v3/auth/token" \
 ## 2) Health Check
 ### Request
 `GET /api/v3/health`
+
+### Required Permission Scope
+- Not required (health endpoint)
 
 ### Query Parameters
 None.
