@@ -9,7 +9,6 @@ All sales endpoints are protected.
 
 Required headers:
 - `Authorization: Bearer <token>`
-- `x-uid: <uid>`
 
 How to get token:
 - [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
@@ -22,43 +21,46 @@ How to get token:
 ### Sales Orders
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/sales-orders`](#1-list-sales-orders) | GET | List sales orders | `sales.orders.read` |
-| 2 | [`/api/v3/sales-orders/{id}`](#2-get-sales-order-by-id) | GET | Get sales order by id | `sales.orders.read` |
-| 3 | [`/api/v3/sales-orders`](#3-create-sales-order) | POST | Create sales order | `sales.orders.create` |
-| 4 | [`/api/v3/sales-orders/{documentNo}/void`](#4-void-sales-order) | POST | Void sales order | `sales.orders.void` |
+| 1 | [`/api/v3/sales-orders`](#1-list-sales-orders) | GET | List sales orders | `sales.order.read` |
+| 2 | [`/api/v3/sales-orders/{id}`](#2-get-sales-order-by-id) | GET | Get sales order by id | `sales.order.read` |
+| 3 | [`/api/v3/sales-orders`](#3-create-sales-order) | POST | Create sales order | `sales.order.write` |
+| 4 | [`/api/v3/sales-orders/{documentNo}/void`](#4-void-sales-order) | POST | Void sales order | `sales.order.void` |
 
 ### Sales Invoices
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/sales-invoices`](#5-list-sales-invoices) | GET | List sales invoices | `sales.invoices.read` |
-| 2 | [`/api/v3/sales-invoices/{id}`](#6-get-sales-invoice-by-id) | GET | Get sales invoice by id | `sales.invoices.read` |
-| 3 | [`/api/v3/sales-invoices`](#7-create-sales-invoice) | POST | Create sales invoice | `sales.invoices.create` |
-| 4 | [`/api/v3/sales-invoices/{documentNo}/void`](#8-void-sales-invoice) | POST | Void sales invoice | `sales.invoices.void` |
+| 1 | [`/api/v3/sales-invoices`](#5-list-sales-invoices) | GET | List sales invoices | `sales.invoice.read` |
+| 2 | [`/api/v3/sales-invoices/{id}`](#6-get-sales-invoice-by-id) | GET | Get sales invoice by id | `sales.invoice.read` |
+| 3 | [`/api/v3/sales-invoices`](#7-create-sales-invoice) | POST | Create sales invoice | `sales.invoice.write` |
+| 4 | [`/api/v3/sales-invoices/{documentNo}/void`](#8-void-sales-invoice) | POST | Void sales invoice | `sales.invoice.void` |
 
 ### Debtor Credit Notes
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/debtor-credit-notes`](#9-list-debtor-credit-notes) | GET | List debtor credit notes | `sales.debtor-credit-notes.read` |
-| 2 | [`/api/v3/debtor-credit-notes/{id}`](#10-get-debtor-credit-note-by-id) | GET | Get debtor credit note by id | `sales.debtor-credit-notes.read` |
-| 3 | [`/api/v3/debtor-credit-notes`](#11-create-debtor-credit-note) | POST | Create debtor credit note | `sales.debtor-credit-notes.create` |
+| 1 | [`/api/v3/debtor-credit-notes`](#9-list-debtor-credit-notes) | GET | List debtor credit notes | `sales.debtor_credit_note.read` |
+| 2 | [`/api/v3/debtor-credit-notes/{id}`](#10-get-debtor-credit-note-by-id) | GET | Get debtor credit note by id | `sales.debtor_credit_note.read` |
+| 3 | [`/api/v3/debtor-credit-notes`](#11-create-debtor-credit-note) | POST | Create debtor credit note | `sales.debtor_credit_note.write` |
 
 ### Debtor Debit Notes
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/debtor-debit-notes`](#12-list-debtor-debit-notes) | GET | List debtor debit notes | `sales.debtor-debit-notes.read` |
-| 2 | [`/api/v3/debtor-debit-notes/{id}`](#13-get-debtor-debit-note-by-id) | GET | Get debtor debit note by id | `sales.debtor-debit-notes.read` |
-| 3 | [`/api/v3/debtor-debit-notes`](#14-create-debtor-debit-note) | POST | Create debtor debit note | `sales.debtor-debit-notes.create` |
+| 1 | [`/api/v3/debtor-debit-notes`](#12-list-debtor-debit-notes) | GET | List debtor debit notes | `sales.debtor_debit_note.read` |
+| 2 | [`/api/v3/debtor-debit-notes/{id}`](#13-get-debtor-debit-note-by-id) | GET | Get debtor debit note by id | `sales.debtor_debit_note.read` |
+| 3 | [`/api/v3/debtor-debit-notes`](#14-create-debtor-debit-note) | POST | Create debtor debit note | `sales.debtor_debit_note.write` |
 
 ### Official Receipts
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/official-receipts`](#15-list-official-receipts) | GET | List official receipts | `sales.official-receipts.read` |
-| 2 | [`/api/v3/official-receipts/{id}`](#16-get-official-receipt-by-id) | GET | Get official receipt by id | `sales.official-receipts.read` |
-| 3 | [`/api/v3/official-receipts`](#17-create-official-receipt) | POST | Create official receipt | `sales.official-receipts.create` |
+| 1 | [`/api/v3/official-receipts`](#15-list-official-receipts) | GET | List official receipts | `sales.official_receipt.read` |
+| 2 | [`/api/v3/official-receipts/{id}`](#16-get-official-receipt-by-id) | GET | Get official receipt by id | `sales.official_receipt.read` |
+| 3 | [`/api/v3/official-receipts`](#17-create-official-receipt) | POST | Create official receipt | `sales.official_receipt.write` |
 
 ## 1) List Sales Orders
 ### Request
 `GET /api/v3/sales-orders`
+
+### Required Permission Scope
+- `sales.order.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -136,7 +138,6 @@ How to get token:
 ```bash
 curl -G "https://<host>/api/v3/sales-orders" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "organization_code=BHH" \
   --data-urlencode "q=SO0001" \
   --data-urlencode "document_status=CO" \
@@ -222,6 +223,9 @@ curl -G "https://<host>/api/v3/sales-orders" \
 ### Request
 `GET /api/v3/sales-orders/{id}`
 
+### Required Permission Scope
+- `sales.order.read`
+
 ### Query Parameters
 None.
 
@@ -280,7 +284,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/sales-orders/1-1-8001" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -348,6 +352,9 @@ curl -X GET "https://<host>/api/v3/sales-orders/1-1-8001" \
 ### Request
 `POST /api/v3/sales-orders`
 
+### Required Permission Scope
+- `sales.order.write`
+
 Body is required (JSON).
 
 Body Parameters:
@@ -384,7 +391,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/sales-orders" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "headerarr": {
@@ -428,6 +434,9 @@ curl -X POST "https://<host>/api/v3/sales-orders" \
 ### Request
 `POST /api/v3/sales-orders/{documentNo}/void`
 
+### Required Permission Scope
+- `sales.order.void`
+
 Body is supported (JSON).
 
 Body Parameters:
@@ -452,7 +461,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/sales-orders/SO000123/void" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "organization_code": "BHH",
@@ -482,6 +490,9 @@ curl -X POST "https://<host>/api/v3/sales-orders/SO000123/void" \
 ### Request
 `GET /api/v3/sales-invoices`
 
+### Required Permission Scope
+- `sales.invoice.read`
+
 ### Query Parameters
 Same as `GET /api/v3/sales-orders`.
 
@@ -497,7 +508,6 @@ Same as `GET /api/v3/sales-orders`.
 ```bash
 curl -G "https://<host>/api/v3/sales-invoices" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "organization_code=BHH"
 ```
 
@@ -514,6 +524,9 @@ curl -G "https://<host>/api/v3/sales-invoices" \
 ### Request
 `GET /api/v3/sales-invoices/{id}`
 
+### Required Permission Scope
+- `sales.invoice.read`
+
 ### Query Parameters
 None.
 
@@ -529,7 +542,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/sales-invoices/1-1-8002" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -544,6 +557,9 @@ curl -X GET "https://<host>/api/v3/sales-invoices/1-1-8002" \
 ## 7) Create Sales Invoice
 ### Request
 `POST /api/v3/sales-invoices`
+
+### Required Permission Scope
+- `sales.invoice.write`
 
 Body is required (JSON).
 
@@ -568,7 +584,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/sales-invoices" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{"headerarr":{"organization_code":"BHH","document_date":"2026-04-09","bpartner_no":"BP0001"},"linearr":[{"item_code":"ITEM001","quantity":"1"}]}'
 ```
@@ -585,6 +600,9 @@ curl -X POST "https://<host>/api/v3/sales-invoices" \
 ## 8) Void Sales Invoice
 ### Request
 `POST /api/v3/sales-invoices/{documentNo}/void`
+
+### Required Permission Scope
+- `sales.invoice.void`
 
 Body is supported (JSON).
 
@@ -610,7 +628,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/sales-invoices/SI000321/void" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{"organization_code":"BHH","document_reason":"Cancel"}'
 ```
@@ -628,6 +645,9 @@ curl -X POST "https://<host>/api/v3/sales-invoices/SI000321/void" \
 ### Request
 `GET /api/v3/debtor-credit-notes`
 
+### Required Permission Scope
+- `sales.debtor_credit_note.read`
+
 ### Query Parameters
 Same as `GET /api/v3/sales-orders`.
 
@@ -641,7 +661,7 @@ Same as `GET /api/v3/sales-orders`.
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -G "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -653,6 +673,9 @@ curl -G "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bearer <t
 ### Request
 `GET /api/v3/debtor-credit-notes/{id}`
 
+### Required Permission Scope
+- `sales.debtor_credit_note.read`
+
 ### Query Parameters
 None.
 
@@ -666,7 +689,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/debtor-credit-notes/1-1-8010" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/debtor-credit-notes/1-1-8010" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -678,6 +701,9 @@ curl -X GET "https://<host>/api/v3/debtor-credit-notes/1-1-8010" -H "Authorizati
 ### Request
 `POST /api/v3/debtor-credit-notes`
 
+### Required Permission Scope
+- `sales.debtor_credit_note.write`
+
 Body is required (JSON).
 
 Body Parameters:
@@ -699,7 +725,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
+curl -X POST "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
 ```
 
 ### Success Response Example
@@ -711,6 +737,9 @@ curl -X POST "https://<host>/api/v3/debtor-credit-notes" -H "Authorization: Bear
 ### Request
 `GET /api/v3/debtor-debit-notes`
 
+### Required Permission Scope
+- `sales.debtor_debit_note.read`
+
 ### Query Parameters
 Same as `GET /api/v3/sales-orders`.
 
@@ -724,7 +753,7 @@ Same as `GET /api/v3/sales-orders`.
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -G "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -736,6 +765,9 @@ curl -G "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Bearer <to
 ### Request
 `GET /api/v3/debtor-debit-notes/{id}`
 
+### Required Permission Scope
+- `sales.debtor_debit_note.read`
+
 ### Query Parameters
 None.
 
@@ -749,7 +781,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/debtor-debit-notes/1-1-8011" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/debtor-debit-notes/1-1-8011" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -760,6 +792,9 @@ curl -X GET "https://<host>/api/v3/debtor-debit-notes/1-1-8011" -H "Authorizatio
 ## 14) Create Debtor Debit Note
 ### Request
 `POST /api/v3/debtor-debit-notes`
+
+### Required Permission Scope
+- `sales.debtor_debit_note.write`
 
 Body is required (JSON).
 
@@ -782,7 +817,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
+curl -X POST "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
 ```
 
 ### Success Response Example
@@ -793,6 +828,9 @@ curl -X POST "https://<host>/api/v3/debtor-debit-notes" -H "Authorization: Beare
 ## 15) List Official Receipts
 ### Request
 `GET /api/v3/official-receipts`
+
+### Required Permission Scope
+- `sales.official_receipt.read`
 
 ### Query Parameters
 Same as `GET /api/v3/sales-orders`.
@@ -807,7 +845,7 @@ Same as `GET /api/v3/sales-orders`.
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/official-receipts" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -G "https://<host>/api/v3/official-receipts" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -818,6 +856,9 @@ curl -G "https://<host>/api/v3/official-receipts" -H "Authorization: Bearer <tok
 ## 16) Get Official Receipt by ID
 ### Request
 `GET /api/v3/official-receipts/{id}`
+
+### Required Permission Scope
+- `sales.official_receipt.read`
 
 ### Query Parameters
 None.
@@ -832,7 +873,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/official-receipts/1-1-8012" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/official-receipts/1-1-8012" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -843,6 +884,9 @@ curl -X GET "https://<host>/api/v3/official-receipts/1-1-8012" -H "Authorization
 ## 17) Create Official Receipt
 ### Request
 `POST /api/v3/official-receipts`
+
+### Required Permission Scope
+- `sales.official_receipt.write`
 
 Body is required (JSON).
 
@@ -865,7 +909,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/official-receipts" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
+curl -X POST "https://<host>/api/v3/official-receipts" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
 ```
 
 ### Success Response Example
