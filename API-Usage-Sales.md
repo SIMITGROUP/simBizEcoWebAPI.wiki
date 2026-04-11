@@ -71,7 +71,7 @@ How to get token:
 | `document_id` | string | No | exact document id |
 | `document_no` | string | No | exact document no |
 | `document_refno` | string | No | exact reference no |
-| `document_status` | string | No | exact status |
+| `document_status` | string | No | accepted: `D` (Draft), `CO` (Completed), `V` (Voided) |
 | `branch_id` | string | No |
 | `branch_code` | string | No |
 | `bpartner_id` | string | No |
@@ -113,6 +113,13 @@ How to get token:
 | `data[].total_tax_amount` | string/number | total tax amount |
 | `data[].total_nett_amount` | string/number | nett total amount |
 | `data[].line_count` | int | number of document lines |
+| `data[].lines[]` | array | document lines |
+| `data[].lines[].location_id` | string | line location id |
+| `data[].lines[].location_code` | string | line location code |
+| `data[].lines[].location_name` | string | line location name |
+| `data[].lines[].tax_id` | string | line tax id |
+| `data[].lines[].tax_code` | string | line tax code |
+| `data[].lines[].tax_rate` | string/number | line tax rate |
 | `data[].updated` | datetime string | `YYYY-MM-DD HH:MM:SS` |
 | `meta.filters` | object | applied filters |
 | `meta.pagination` | object/null | pagination info or `null` |
@@ -162,6 +169,27 @@ curl -G "https://<host>/api/v3/sales-orders" \
       "total_tax_amount": "0.00",
       "total_nett_amount": "100.00",
       "line_count": 1,
+      "lines": [
+        {
+          "document_line_id": "1-1-8001-1",
+          "line_seq_no": "1",
+          "item_id": "1-1-10",
+          "item_code": "ITEM001",
+          "item_name": "Sample Item",
+          "quantity": "2.0000",
+          "uom_code": "PCS",
+          "unit_price": "50.0000",
+          "discount": "0.00",
+          "tax_amount": "0.00",
+          "nett_total": "100.00",
+          "location_id": "1-1-500",
+          "location_code": "MAIN",
+          "location_name": "Main Store",
+          "tax_id": "1-1-700",
+          "tax_code": "SR",
+          "tax_rate": "0.00"
+        }
+      ],
       "updated": "2026-04-09 10:15:00"
     }
   ],
