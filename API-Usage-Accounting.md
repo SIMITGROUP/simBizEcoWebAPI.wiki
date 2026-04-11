@@ -9,7 +9,6 @@ All accounting endpoints are protected.
 
 Required headers:
 - `Authorization: Bearer <token>`
-- `x-uid: <uid>`
 
 How to get token:
 - [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
@@ -22,58 +21,44 @@ How to get token:
 ### Account Master and Reference
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/accounts`](#1-list-chart-of-accounts) | GET | List chart of accounts | `accounting.accounts.read` |
+| 1 | [`/api/v3/accounting/reference/accounts`](#1-list-chart-of-accounts) | GET | List chart of accounts | `accounting.reference.read` |
 | 2 | [`/api/v3/accounting/reference/currencies`](#2-list-currencies) | GET | List currencies | `accounting.reference.read` |
 | 3 | [`/api/v3/accounting/reference/countries`](#3-list-countries) | GET | List countries | `accounting.reference.read` |
-| 4 | [`/api/v3/accounting/reference/accounts`](#4-list-chart-of-accounts-alias) | GET | List chart of accounts (alias) | `accounting.accounts.read` |
 
 ### Journal Entries
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/journal-entries`](#5-list-journal-entries) | GET | List journal entries | `accounting.journal-entries.read` |
-| 2 | [`/api/v3/accounting/journal-entries/{id}`](#6-get-journal-entry-by-id) | GET | Get journal entry by id | `accounting.journal-entries.read` |
-| 3 | [`/api/v3/accounting/journal-entries`](#7-create-journal-entry) | POST | Create journal entry | `accounting.journal-entries.create` |
-| 4 | [`/api/v3/accounting/journal-entries/{id}/validate`](#8-validate-journal-entry-action) | POST | Validate journal entry action | `accounting.journal-entries.validate` |
-| 5 | [`/api/v3/accounting/journal-entries/{id}/confirm`](#9-confirm-journal-entry) | POST | Confirm journal entry | `accounting.journal-entries.confirm` |
-| 6 | [`/api/v3/accounting/journal-entries/{id}/void`](#10-void-journal-entry) | POST | Void journal entry | `accounting.journal-entries.void` |
-| 7 | [`/api/v3/accounting/journal-entries/{id}`](#11-delete-journal-entry) | DELETE | Delete journal entry | `accounting.journal-entries.delete` |
-
-### Official Receipts
-| No. | Endpoint | Method | Purpose | Required Permission Scope |
-|---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/official-receipts`](#12-list-official-receipts) | GET | List official receipts | `accounting.official-receipts.read` |
-| 2 | [`/api/v3/accounting/official-receipts/{id}`](#13-get-official-receipt-by-id) | GET | Get official receipt by id | `accounting.official-receipts.read` |
-| 3 | [`/api/v3/accounting/official-receipts`](#14-create-official-receipt) | POST | Create official receipt | `accounting.official-receipts.create` |
-| 4 | [`/api/v3/accounting/official-receipts/multi`](#15-create-official-receipts-multi) | POST | Create official receipts in batch | `accounting.official-receipts.create` |
-| 5 | [`/api/v3/accounting/official-receipts/{id}/void`](#16-void-official-receipt) | POST | Void official receipt | `accounting.official-receipts.void` |
-| 6 | [`/api/v3/accounting/official-receipts/void-multi`](#17-void-official-receipts-multi) | POST | Void official receipts in batch | `accounting.official-receipts.void` |
-
-### Payment Vouchers
-| No. | Endpoint | Method | Purpose | Required Permission Scope |
-|---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/payment-vouchers`](#18-list-payment-vouchers) | GET | List payment vouchers | `accounting.payment-vouchers.read` |
-| 2 | [`/api/v3/accounting/payment-vouchers/{id}`](#19-get-payment-voucher-by-id) | GET | Get payment voucher by id | `accounting.payment-vouchers.read` |
+| 1 | [`/api/v3/accounting/journal-entries`](#4-list-journal-entries) | GET | List journal entries | `accounting.journal_entry.read` |
+| 2 | [`/api/v3/accounting/journal-entries/{id}`](#5-get-journal-entry-by-id) | GET | Get journal entry by id | `accounting.journal_entry.read` |
+| 3 | [`/api/v3/accounting/journal-entries`](#6-create-journal-entry) | POST | Create journal entry | `accounting.journal_entry.write` |
+| 4 | [`/api/v3/accounting/journal-entries/{id}/validate`](#7-validate-journal-entry-action) | POST | Validate journal entry action | `accounting.journal_entry.write` |
+| 5 | [`/api/v3/accounting/journal-entries/{id}/confirm`](#8-confirm-journal-entry) | POST | Confirm journal entry | `accounting.journal_entry.write` |
+| 6 | [`/api/v3/accounting/journal-entries/{id}/void`](#9-void-journal-entry) | POST | Void journal entry | `accounting.journal_entry.void` |
+| 7 | [`/api/v3/accounting/journal-entries/{id}`](#10-delete-journal-entry) | DELETE | Delete journal entry | `accounting.journal_entry.delete` |
 
 ### Credit Control
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/credit-control/bypass/check`](#20-credit-control-bypass-check) | POST | Validate bypass code | `accounting.credit-control.bypass` |
-| 2 | [`/api/v3/accounting/credit-control/bypass-codes`](#21-credit-control-bypass-codes) | GET | List bypass code options | `accounting.credit-control.read` |
+| 1 | [`/api/v3/accounting/credit-control/bypass/check`](#11-credit-control-bypass-check) | POST | Validate bypass code | `accounting.credit_control.write` |
+| 2 | [`/api/v3/accounting/credit-control/bypass-codes`](#12-credit-control-bypass-codes) | GET | List bypass code options | `accounting.credit_control.read` |
 
 ### Reports
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/reports/debtors-aging`](#22-debtors-aging-report) | GET | Debtors aging report | `accounting.reports.read` |
-| 2 | [`/api/v3/accounting/reports/creditors-aging`](#23-creditors-aging-report) | GET | Creditors aging report | `accounting.reports.read` |
+| 1 | [`/api/v3/accounting/reports/debtors-aging`](#13-debtors-aging-report) | GET | Debtors aging report | `accounting.report.debtors.read` |
+| 2 | [`/api/v3/accounting/reports/creditors-aging`](#14-creditors-aging-report) | GET | Creditors aging report | `accounting.report.creditors.read` |
 
 ### Recurring Invoices
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/accounting/recurring-invoices/generate`](#24-recurring-invoice-generation) | POST | Generate recurring invoices | `accounting.recurring-invoices.generate` |
+| 1 | [`/api/v3/accounting/recurring-invoices/generate`](#15-recurring-invoice-generation) | POST | Generate recurring invoices | `accounting.recurring_invoice.generate` |
 
 ## 1) List Chart of Accounts
 ### Request
-`GET /api/v3/accounts`
+`GET /api/v3/accounting/reference/accounts`
+
+### Required Permission Scope
+- `accounting.reference.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -93,7 +78,7 @@ How to get token:
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/accounts" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH"
+curl -G "https://<host>/api/v3/accounting/reference/accounts" -H "Authorization: Bearer <token>" --data-urlencode "organization_code=BHH"
 ```
 
 ### Success Response Example
@@ -105,6 +90,9 @@ curl -G "https://<host>/api/v3/accounts" -H "Authorization: Bearer <token>" -H "
 ### Request
 `GET /api/v3/accounting/reference/currencies`
 
+### Required Permission Scope
+- `accounting.reference.read`
+
 ### Query Parameters
 None.
 
@@ -118,7 +106,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/accounting/reference/currencies" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/accounting/reference/currencies" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -130,6 +118,9 @@ curl -X GET "https://<host>/api/v3/accounting/reference/currencies" -H "Authoriz
 ### Request
 `GET /api/v3/accounting/reference/countries`
 
+### Required Permission Scope
+- `accounting.reference.read`
+
 ### Query Parameters
 None.
 
@@ -143,7 +134,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/accounting/reference/countries" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/accounting/reference/countries" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -151,34 +142,12 @@ curl -X GET "https://<host>/api/v3/accounting/reference/countries" -H "Authoriza
 { "status": "OK", "data": [{ "code": "MY", "name": "Malaysia", "updated": "" }], "meta": { "execute_time_ms": 4, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 4) List Chart of Accounts (Alias)
-### Request
-`GET /api/v3/accounting/reference/accounts`
-
-### Query Parameters
-Same as `GET /api/v3/accounts`.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `id`, `code`, `name`, `updated`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/accounting/reference/accounts" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": [{ "id": "1-1-100", "code": "1100-000", "name": "Cash On Hand", "updated": "" }], "meta": { "execute_time_ms": 6, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 5) List Journal Entries
+## 4) List Journal Entries
 ### Request
 `GET /api/v3/accounting/journal-entries`
+
+### Required Permission Scope
+- `accounting.journal_entry.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -207,7 +176,7 @@ curl -G "https://<host>/api/v3/accounting/reference/accounts" -H "Authorization:
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/accounting/journal-entries" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH" --data-urlencode "all=1"
+curl -G "https://<host>/api/v3/accounting/journal-entries" -H "Authorization: Bearer <token>" --data-urlencode "organization_code=BHH" --data-urlencode "all=1"
 ```
 
 ### Success Response Example
@@ -215,9 +184,12 @@ curl -G "https://<host>/api/v3/accounting/journal-entries" -H "Authorization: Be
 { "status": "OK", "data": [{ "document_id": "1-1-7001", "document_no": "JE000101", "document_status": "CO", "updated": "2026-04-10 09:30:00" }], "meta": { "pagination": null, "execute_time_ms": 16, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 6) Get Journal Entry by ID
+## 5) Get Journal Entry by ID
 ### Request
 `GET /api/v3/accounting/journal-entries/{id}`
+
+### Required Permission Scope
+- `accounting.journal_entry.read`
 
 ### Query Parameters
 None.
@@ -233,7 +205,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -241,9 +213,12 @@ curl -X GET "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "Auth
 { "status": "OK", "data": { "document_id": "1-1-7001", "document_no": "JE000101", "updated": "2026-04-10 09:30:00", "lines": [{ "document_line_id": "1-1-7001-1", "accounts_code": "1100-000", "debit_amount": "100.00", "credit_amount": "0.00", "updated": "2026-04-10 09:30:00" }] }, "meta": { "execute_time_ms": 12, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 7) Create Journal Entry
+## 6) Create Journal Entry
 ### Request
 `POST /api/v3/accounting/journal-entries`
+
+### Required Permission Scope
+- `accounting.journal_entry.write`
 
 Body is required (JSON).
 
@@ -278,7 +253,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/journal-entries" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"organization_code":"BHH","headerarr":{"document_date":"2026-04-10"},"linearr":[{"accounts_code":"1100-000","debitamt":100},{"accounts_code":"4100-000","creditamt":100}]}'
+curl -X POST "https://<host>/api/v3/accounting/journal-entries" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"organization_code":"BHH","headerarr":{"document_date":"2026-04-10"},"linearr":[{"accounts_code":"1100-000","debitamt":100},{"accounts_code":"4100-000","creditamt":100}]}'
 ```
 
 ### Success Response Example
@@ -286,9 +261,12 @@ curl -X POST "https://<host>/api/v3/accounting/journal-entries" -H "Authorizatio
 { "status": "OK", "data": { "document_id": "1-1-7001", "document_no": "JE000101", "msg": "Document saved successfully", "updated": "" }, "meta": { "execute_time_ms": 23, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 8) Validate Journal Entry Action
+## 7) Validate Journal Entry Action
 ### Request
 `POST /api/v3/accounting/journal-entries/{id}/validate`
+
+### Required Permission Scope
+- `accounting.journal_entry.write`
 
 Body is supported (JSON).
 
@@ -310,7 +288,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/validate" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"action":"void"}'
+curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/validate" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"action":"void"}'
 ```
 
 ### Success Response Example
@@ -318,9 +296,12 @@ curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/validate
 { "status": "OK", "data": { "valid": true, "msg": "Validation passed", "updated": "" }, "meta": { "execute_time_ms": 7, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 9) Confirm Journal Entry
+## 8) Confirm Journal Entry
 ### Request
 `POST /api/v3/accounting/journal-entries/{id}/confirm`
+
+### Required Permission Scope
+- `accounting.journal_entry.write`
 
 Body is not required.
 
@@ -342,7 +323,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/confirm" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/confirm" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -350,9 +331,12 @@ curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/confirm"
 { "status": "OK", "data": { "document_id": "1-1-7001", "document_no": "JE000101", "msg": "Document confirmed successfully", "updated": "" }, "meta": { "execute_time_ms": 12, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 10) Void Journal Entry
+## 9) Void Journal Entry
 ### Request
 `POST /api/v3/accounting/journal-entries/{id}/void`
+
+### Required Permission Scope
+- `accounting.journal_entry.void`
 
 Body is supported (JSON).
 
@@ -376,7 +360,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/void" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"document_reason":"Void test"}'
+curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/void" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"document_reason":"Void test"}'
 ```
 
 ### Success Response Example
@@ -384,9 +368,12 @@ curl -X POST "https://<host>/api/v3/accounting/journal-entries/1-1-7001/void" -H
 { "status": "OK", "data": { "document_id": "1-1-7001", "document_no": "JE000101", "msg": "Document voided successfully", "updated": "" }, "meta": { "execute_time_ms": 11, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 11) Delete Journal Entry
+## 10) Delete Journal Entry
 ### Request
 `DELETE /api/v3/accounting/journal-entries/{id}`
+
+### Required Permission Scope
+- `accounting.journal_entry.delete`
 
 Body is not required.
 
@@ -408,7 +395,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X DELETE "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X DELETE "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -416,267 +403,12 @@ curl -X DELETE "https://<host>/api/v3/accounting/journal-entries/1-1-7001" -H "A
 { "status": "OK", "data": { "document_id": "1-1-7001", "msg": "Document deleted successfully", "updated": "" }, "meta": { "execute_time_ms": 10, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 12) List Official Receipts
-### Request
-`GET /api/v3/accounting/official-receipts`
-
-### Query Parameters
-| Parameter | Type | Required | Notes |
-|---|---|---|---|
-| `page` | int | No | default `1` |
-| `per_page` | int | No | default `50`, max `200` |
-| `all` | string | No |
-| `paginate` | string | No |
-| `document_no` | string | No |
-| `document_refno` | string | No |
-| `document_status` | string | No | accepted: `D` (Draft), `CO` (Completed), `V` (Voided) |
-| `bpartner_id` | string | No |
-| `bpartner_no` | string | No |
-| `date_from` | date | No |
-| `date_to` | date | No |
-| `updated_from` | datetime | No |
-| `updated_to` | datetime | No |
-| `organization_id/org_id` or `organization_code/org_code` | string | No | org filter |
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `document_type`, `document_status`
-- `bpartner_id`, `bpartner_no`, `bpartner_name`, `updated`
-- `lines[]` with line-level `location_id/location_code/location_name` and `tax_id/tax_code/tax_rate`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/accounting/official-receipts" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH" --data-urlencode "all=1"
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": [{ "document_id": "1-1-8101", "document_no": "RC000123", "document_type": "RC", "document_status": "CO", "bpartner_no": "BP0001", "updated": "2026-04-10 10:20:00" }], "meta": { "pagination": null, "execute_time_ms": 14, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 13) Get Official Receipt by ID
-### Request
-`GET /api/v3/accounting/official-receipts/{id}`
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Header fields from list + `updated`
-- `lines[]` detail entries
-
-### Example cURL
-```bash
-curl -X GET "https://<host>/api/v3/accounting/official-receipts/1-1-8101" -H "Authorization: Bearer <token>" -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "document_id": "1-1-8101", "document_no": "RC000123", "updated": "2026-04-10 10:20:00", "lines": [] }, "meta": { "execute_time_ms": 10, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 14) Create Official Receipt
-### Request
-`POST /api/v3/accounting/official-receipts`
-
-Body is required (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `organization_id` | No | valid org id/code |
-| `organization_code` | No | valid org id/code |
-| `headerarr` | Yes | object | OR header payload |
-| `linearr` | Yes | array | OR line payload |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/accounting/official-receipts" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"headerarr":{"organization_code":"BHH"},"linearr":[]}'
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "document_id": "1-1-8101", "document_no": "RC000123", "msg": "Document saved successfully", "updated": "" }, "meta": { "execute_time_ms": 18, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 15) Create Official Receipts (Multi)
-### Request
-`POST /api/v3/accounting/official-receipts/multi`
-
-Body is required (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `rows` | Yes | array | batch rows |
-| `rows[].organization_id` | No | valid org id/code |
-| `rows[].organization_code` | No | valid org id/code |
-| `rows[].headerarr` | Yes | object | row header payload |
-| `rows[].linearr` | Yes | array | row line payload |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `saved_count`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/accounting/official-receipts/multi" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"rows":[{"headerarr":{"organization_code":"BHH"},"linearr":[]}]}'
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "saved_count": 2, "msg": "Documents saved successfully", "updated": "" }, "meta": { "execute_time_ms": 32, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 16) Void Official Receipt
-### Request
-`POST /api/v3/accounting/official-receipts/{id}/void`
-
-Body is supported (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `organization_id` | No | valid org id/code |
-| `organization_code` | No | valid org id/code |
-| `document_reason` | No | string | void reason/audit note |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/accounting/official-receipts/1-1-8101/void" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"document_reason":"Void test"}'
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "document_id": "1-1-8101", "document_no": "RC000123", "msg": "Document voided successfully", "updated": "" }, "meta": { "execute_time_ms": 15, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 17) Void Official Receipts (Multi)
-### Request
-`POST /api/v3/accounting/official-receipts/void-multi`
-
-Body is required (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `document_ids` | Yes | array of receipt ids | targets to void |
-| `document_reason` | No | string | void reason/audit note |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `voided_count`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/accounting/official-receipts/void-multi" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"document_ids":["1-1-8101","1-1-8102"],"document_reason":"Batch void"}'
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "voided_count": 2, "msg": "Documents voided successfully", "updated": "" }, "meta": { "execute_time_ms": 20, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 18) List Payment Vouchers
-### Request
-`GET /api/v3/accounting/payment-vouchers`
-
-### Query Parameters
-Same as `GET /api/v3/accounting/official-receipts`.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Same as official receipt list fields.
-- Includes `lines[]` with line-level `location_id/location_code/location_name` and `tax_id/tax_code/tax_rate`.
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/accounting/payment-vouchers" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": [{ "document_id": "1-1-8201", "document_no": "APV000123", "updated": "2026-04-10 10:30:00" }], "meta": { "pagination": null, "execute_time_ms": 14, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 19) Get Payment Voucher by ID
-### Request
-`GET /api/v3/accounting/payment-vouchers/{id}`
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Header fields from list + `updated`
-- `lines[]` detail entries
-
-### Example cURL
-```bash
-curl -X GET "https://<host>/api/v3/accounting/payment-vouchers/1-1-8201" -H "Authorization: Bearer <token>" -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{ "status": "OK", "data": { "document_id": "1-1-8201", "document_no": "APV000123", "updated": "2026-04-10 10:30:00", "lines": [] }, "meta": { "execute_time_ms": 10, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
-```
-
-## 20) Credit Control Bypass Check
+## 11) Credit Control Bypass Check
 ### Request
 `POST /api/v3/accounting/credit-control/bypass/check`
+
+### Required Permission Scope
+- `accounting.credit_control.write`
 
 Body is required (JSON).
 
@@ -699,7 +431,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/credit-control/bypass/check" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"bypass_code":"CC-BYPASS-01"}'
+curl -X POST "https://<host>/api/v3/accounting/credit-control/bypass/check" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"bypass_code":"CC-BYPASS-01"}'
 ```
 
 ### Success Response Example
@@ -707,9 +439,12 @@ curl -X POST "https://<host>/api/v3/accounting/credit-control/bypass/check" -H "
 { "status": "OK", "data": { "valid": true, "msg": "Bypass validated", "updated": "" }, "meta": { "execute_time_ms": 8, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 21) Credit Control Bypass Codes
+## 12) Credit Control Bypass Codes
 ### Request
 `GET /api/v3/accounting/credit-control/bypass-codes`
+
+### Required Permission Scope
+- `accounting.credit_control.read`
 
 ### Query Parameters
 None.
@@ -724,7 +459,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X GET "https://<host>/api/v3/accounting/credit-control/bypass-codes" -H "Authorization: Bearer <token>" -H "x-uid: support"
+curl -X GET "https://<host>/api/v3/accounting/credit-control/bypass-codes" -H "Authorization: Bearer <token>"
 ```
 
 ### Success Response Example
@@ -732,9 +467,12 @@ curl -X GET "https://<host>/api/v3/accounting/credit-control/bypass-codes" -H "A
 { "status": "OK", "data": [{ "id": "1-1-901", "code": "CC-BYPASS-01", "name": "Manager Override", "updated": "" }], "meta": { "execute_time_ms": 6, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 22) Debtors Aging Report
+## 13) Debtors Aging Report
 ### Request
 `GET /api/v3/accounting/reports/debtors-aging`
+
+### Required Permission Scope
+- `accounting.report.debtors.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -760,7 +498,7 @@ curl -X GET "https://<host>/api/v3/accounting/credit-control/bypass-codes" -H "A
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/accounting/reports/debtors-aging" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH"
+curl -G "https://<host>/api/v3/accounting/reports/debtors-aging" -H "Authorization: Bearer <token>" --data-urlencode "organization_code=BHH"
 ```
 
 ### Success Response Example
@@ -768,9 +506,12 @@ curl -G "https://<host>/api/v3/accounting/reports/debtors-aging" -H "Authorizati
 { "status": "OK", "data": [{ "bpartner_no": "BP0001", "bpartner_name": "ABC Trading", "not_due": "100.00", "age_1_30": "0.00", "age_31_60": "0.00", "age_61_90": "0.00", "age_over_90": "0.00", "updated": "" }], "meta": { "execute_time_ms": 19, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 23) Creditors Aging Report
+## 14) Creditors Aging Report
 ### Request
 `GET /api/v3/accounting/reports/creditors-aging`
+
+### Required Permission Scope
+- `accounting.report.creditors.read`
 
 ### Query Parameters
 Same as `GET /api/v3/accounting/reports/debtors-aging`.
@@ -785,7 +526,7 @@ Same as `GET /api/v3/accounting/reports/debtors-aging`.
 
 ### Example cURL
 ```bash
-curl -G "https://<host>/api/v3/accounting/reports/creditors-aging" -H "Authorization: Bearer <token>" -H "x-uid: support" --data-urlencode "organization_code=BHH"
+curl -G "https://<host>/api/v3/accounting/reports/creditors-aging" -H "Authorization: Bearer <token>" --data-urlencode "organization_code=BHH"
 ```
 
 ### Success Response Example
@@ -793,9 +534,12 @@ curl -G "https://<host>/api/v3/accounting/reports/creditors-aging" -H "Authoriza
 { "status": "OK", "data": [{ "bpartner_no": "BP0002", "bpartner_name": "XYZ Supplier", "not_due": "80.00", "age_1_30": "20.00", "age_31_60": "0.00", "age_61_90": "0.00", "age_over_90": "0.00", "updated": "" }], "meta": { "execute_time_ms": 19, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" } }
 ```
 
-## 24) Recurring Invoice Generation
+## 15) Recurring Invoice Generation
 ### Request
 `POST /api/v3/accounting/recurring-invoices/generate`
+
+### Required Permission Scope
+- `accounting.recurring_invoice.generate`
 
 Body is supported (JSON).
 
@@ -819,7 +563,7 @@ None.
 
 ### Example cURL
 ```bash
-curl -X POST "https://<host>/api/v3/accounting/recurring-invoices/generate" -H "Authorization: Bearer <token>" -H "x-uid: support" -H "Content-Type: application/json" -d '{"organization_code":"BHH"}'
+curl -X POST "https://<host>/api/v3/accounting/recurring-invoices/generate" -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"organization_code":"BHH"}'
 ```
 
 ### Success Response Example
