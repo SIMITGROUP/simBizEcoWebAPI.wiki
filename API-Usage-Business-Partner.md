@@ -9,7 +9,6 @@ All Business Partner endpoints are protected.
 
 Required headers:
 - `Authorization: Bearer <token>`
-- `x-uid: <uid>`
 
 How to get token:
 - [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
@@ -24,14 +23,17 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | 1 | [`/api/v3/business-partners`](#1-list-business-partners) | GET | List business partners | `bpartner.master.read` |
 | 2 | [`/api/v3/business-partners/{id}`](#2-get-business-partner-by-id) | GET | Get business partner by id | `bpartner.master.read` |
 | 3 | [`/api/v3/business-partners/by-no/{bpartnerNo}`](#3-get-business-partner-by-no) | GET | Get business partner by no | `bpartner.master.read` |
-| 4 | [`/api/v3/business-partners/groups`](#4-list-business-partner-groups) | GET | List business partner groups | `bpartner.groups.read` |
-| 5 | [`/api/v3/business-partners/industries`](#5-list-business-partner-industries) | GET | List business partner industries | `bpartner.industries.read` |
-| 6 | [`/api/v3/business-partners`](#6-create-business-partner) | POST | Create business partner | `bpartner.master.create` |
-| 7 | [`/api/v3/business-partners/{id}`](#7-update-business-partner) | PATCH | Update business partner | `bpartner.master.update` |
+| 4 | [`/api/v3/business-partners/groups`](#4-list-business-partner-groups) | GET | List business partner groups | `bpartner.reference.read` |
+| 5 | [`/api/v3/business-partners/industries`](#5-list-business-partner-industries) | GET | List business partner industries | `bpartner.reference.read` |
+| 6 | [`/api/v3/business-partners`](#6-create-business-partner) | POST | Create business partner | `bpartner.master.write` |
+| 7 | [`/api/v3/business-partners/{id}`](#7-update-business-partner) | PATCH | Update business partner | `bpartner.master.write` |
 
 ## 1) List Business Partners
 ### Request
 `GET /api/v3/business-partners`
+
+### Required Permission Scope
+- `bpartner.master.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -142,7 +144,6 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 ```bash
 curl -G "https://<host>/api/v3/business-partners" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "organization_code=BHH" \
   --data-urlencode "is_debtor=1" \
   --data-urlencode "with_details=1" \
@@ -241,6 +242,9 @@ curl -G "https://<host>/api/v3/business-partners" \
 ### Request
 `GET /api/v3/business-partners/{id}`
 
+### Required Permission Scope
+- `bpartner.master.read`
+
 ### Query Parameters
 None.
 
@@ -320,7 +324,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -411,6 +415,9 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
 ### Request
 `GET /api/v3/business-partners/by-no/{bpartnerNo}`
 
+### Required Permission Scope
+- `bpartner.master.read`
+
 ### Query Parameters
 None.
 
@@ -490,7 +497,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -581,6 +588,9 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 ### Request
 `GET /api/v3/business-partners/groups`
 
+### Required Permission Scope
+- `bpartner.reference.read`
+
 ### Query Parameters
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -605,7 +615,6 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
 ```bash
 curl -G "https://<host>/api/v3/business-partners/groups" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "org_code=BHH"
 ```
 
@@ -627,6 +636,9 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
 ## 5) List Business Partner Industries
 ### Request
 `GET /api/v3/business-partners/industries`
+
+### Required Permission Scope
+- `bpartner.reference.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -652,7 +664,6 @@ curl -G "https://<host>/api/v3/business-partners/groups" \
 ```bash
 curl -G "https://<host>/api/v3/business-partners/industries" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "org_code=BHH"
 ```
 
@@ -674,6 +685,9 @@ curl -G "https://<host>/api/v3/business-partners/industries" \
 ## 6) Create Business Partner
 ### Request
 `POST /api/v3/business-partners`
+
+### Required Permission Scope
+- `bpartner.master.write`
 
 Body is required (JSON object with `header` and `line`).
 
@@ -807,7 +821,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/business-partners" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "header": {
@@ -846,6 +859,9 @@ curl -X POST "https://<host>/api/v3/business-partners" \
 ## 7) Update Business Partner
 ### Request
 `PATCH /api/v3/business-partners/{id}`
+
+### Required Permission Scope
+- `bpartner.master.write`
 
 `{id}` is the target business partner id (path parameter).  
 Updated values must be sent in JSON body.
@@ -902,7 +918,6 @@ None.
 ```bash
 curl -X PATCH "https://<host>/api/v3/business-partners/1-1-1" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "header": {
