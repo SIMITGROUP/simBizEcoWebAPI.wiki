@@ -9,7 +9,6 @@ All purchase endpoints are protected.
 
 Required headers:
 - `Authorization: Bearer <token>`
-- `x-uid: <uid>`
 
 How to get token:
 - [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
@@ -19,152 +18,201 @@ How to get token:
 - `updated_from` and `updated_to`: `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
+### Purchase Orders
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/purchase-orders`](#1-list-purchase-orders) | GET | List purchase orders | `purchase.order.read` |
+| 2 | [`/api/v3/purchase-orders/{id}`](#2-get-purchase-order-by-id) | GET | Get purchase order by id | `purchase.order.read` |
+| 3 | [`/api/v3/purchase-orders`](#3-create-purchase-order) | POST | Create purchase order | `purchase.order.write` |
+
 ### Purchase Invoices
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/purchase-invoices`](#1-list-purchase-invoices) | GET | List purchase invoices | `purchase.invoices.read` |
-| 2 | [`/api/v3/purchase-invoices/{id}`](#2-get-purchase-invoice-by-id) | GET | Get purchase invoice by id | `purchase.invoices.read` |
-| 3 | [`/api/v3/purchase-invoices`](#3-create-purchase-invoice) | POST | Create purchase invoice | `purchase.invoices.create` |
+| 4 | [`/api/v3/purchase-invoices`](#4-list-purchase-invoices) | GET | List purchase invoices | `purchase.invoice.read` |
+| 5 | [`/api/v3/purchase-invoices/{id}`](#5-get-purchase-invoice-by-id) | GET | Get purchase invoice by id | `purchase.invoice.read` |
+| 6 | [`/api/v3/purchase-invoices`](#6-create-purchase-invoice) | POST | Create purchase invoice | `purchase.invoice.write` |
+| 7 | [`/api/v3/purchase-invoices/{documentNo}/void`](#7-void-purchase-invoice) | POST | Void purchase invoice | `purchase.invoice.void` |
+
+### Creditor Debit Notes
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 8 | [`/api/v3/creditor-debit-notes`](#8-list-creditor-debit-notes) | GET | List creditor debit notes | `purchase.creditor_debit_note.read` |
+| 9 | [`/api/v3/creditor-debit-notes/{id}`](#9-get-creditor-debit-note-by-id) | GET | Get creditor debit note by id | `purchase.creditor_debit_note.read` |
+| 10 | [`/api/v3/creditor-debit-notes`](#10-create-creditor-debit-note) | POST | Create creditor debit note | `purchase.creditor_debit_note.write` |
+
+### Creditor Credit Notes
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 11 | [`/api/v3/creditor-credit-notes`](#11-list-creditor-credit-notes) | GET | List creditor credit notes | `purchase.creditor_credit_note.read` |
+| 12 | [`/api/v3/creditor-credit-notes/{id}`](#12-get-creditor-credit-note-by-id) | GET | Get creditor credit note by id | `purchase.creditor_credit_note.read` |
+| 13 | [`/api/v3/creditor-credit-notes`](#13-create-creditor-credit-note) | POST | Create creditor credit note | `purchase.creditor_credit_note.write` |
 
 ### Payment Vouchers
 | No. | Endpoint | Method | Purpose | Required Permission Scope |
 |---:|---|---|---|---|
-| 1 | [`/api/v3/payment-vouchers`](#4-list-payment-vouchers) | GET | List payment vouchers | `purchase.payment-vouchers.read` |
-| 2 | [`/api/v3/payment-vouchers/{id}`](#5-get-payment-voucher-by-id) | GET | Get payment voucher by id | `purchase.payment-vouchers.read` |
-| 3 | [`/api/v3/payment-vouchers`](#6-create-payment-voucher) | POST | Create payment voucher | `purchase.payment-vouchers.create` |
-| 4 | [`/api/v3/payment-vouchers/{documentNo}/void`](#7-void-payment-voucher) | POST | Void payment voucher | `purchase.payment-vouchers.void` |
+| 14 | [`/api/v3/payment-vouchers`](#14-list-payment-vouchers) | GET | List payment vouchers | `purchase.payment_voucher.read` |
+| 15 | [`/api/v3/payment-vouchers/{id}`](#15-get-payment-voucher-by-id) | GET | Get payment voucher by id | `purchase.payment_voucher.read` |
+| 16 | [`/api/v3/payment-vouchers`](#16-create-payment-voucher) | POST | Create payment voucher | `purchase.payment_voucher.write` |
+| 17 | [`/api/v3/payment-vouchers/{documentNo}/void`](#17-void-payment-voucher) | POST | Void payment voucher | `purchase.payment_voucher.void` |
 
-### Document Lookup
-| No. | Endpoint | Method | Purpose | Required Permission Scope |
-|---:|---|---|---|---|
-| 1 | [`/api/v3/purchase-documents/{type}/{documentNo}`](#8-purchase-document-lookup-by-type-no) | GET | Lookup purchase document by type+no | `purchase.documents.read` |
-
-## 1) List Purchase Invoices
-### Request
-`GET /api/v3/purchase-invoices`
-
-### Query Parameters
+## Common Query Parameters For List Endpoints
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
 | `all` | string | No |
 | `paginate` | string | No |
+| `q` | string | No | search by document no/ref no/BP no/BP name (purchase-orders only) |
+| `document_id` | string | No | exact document id (purchase-orders only) |
 | `document_no` | string | No | exact document no |
 | `document_refno` | string | No | exact reference no |
 | `document_status` | string | No | accepted: `D` (Draft), `CO` (Completed), `V` (Voided) |
+| `branch_id` | string | No | purchase-orders only |
+| `branch_code` | string | No | purchase-orders only |
 | `bpartner_id` | string | No |
 | `bpartner_no` | string | No |
+| `bpartner_name` | string | No | partial BP name (purchase-orders only) |
+| `currency_code` | string | No | purchase-orders only |
 | `date_from` | date | No |
 | `date_to` | date | No |
 | `updated_from` | datetime | No |
 | `updated_to` | datetime | No |
 | `organization_id/org_id` or `organization_code/org_code` | string | No | org filter |
 
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `document_date`, `document_status`, `document_status_label`
-- `bpartner_id`, `bpartner_no`, `bpartner_name`
-- `organization_id`, `organization_code`, `organization_name`
-- `currency_code`, `currency_rate`, `total_amount`, `total_tax_amount`, `total_nett_amount`, `updated`
-- `lines[]` with line-level `location_id/location_code/location_name` and `tax_id/tax_code/tax_rate`
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/purchase-invoices" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH" \
-  --data-urlencode "all=1"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": [
-    {
-      "document_id": "1-1-9001",
-      "document_no": "PI000123",
-      "document_date": "2026-04-09",
-      "document_status": "CO",
-      "bpartner_id": "1-1-1",
-      "bpartner_no": "BP0001",
-      "bpartner_name": "ABC Supplier",
-      "organization_id": "1",
-      "organization_code": "BHH",
-      "organization_name": "BHH",
-      "currency_code": "MYR",
-      "total_nett_amount": "100.00",
-      "updated": "2026-04-09 11:30:00"
-    }
-  ],
-  "meta": {
-    "pagination": null,
-    "execute_time_ms": 17,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 2) Get Purchase Invoice by ID
+## 1) List Purchase Orders
 ### Request
-`GET /api/v3/purchase-invoices/{id}`
+`GET /api/v3/purchase-orders`
 
-### Query Parameters
-None.
+### Required Permission Scope
+- `purchase.order.read`
 
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Header fields from list + `updated`
-- `lines[]` detail entries
-
-### Example cURL
-```bash
-curl -X GET "https://<host>/api/v3/purchase-invoices/1-1-9001" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "document_id": "1-1-9001",
-    "document_no": "PI000123",
-    "document_date": "2026-04-09",
-    "document_status": "CO",
-    "bpartner_id": "1-1-1",
-    "bpartner_no": "BP0001",
-    "bpartner_name": "ABC Supplier",
-    "updated": "2026-04-09 11:30:00",
-    "lines": []
-  },
-  "meta": {
-    "execute_time_ms": 10,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 3) Create Purchase Invoice
+## 2) Get Purchase Order by ID
 ### Request
-`POST /api/v3/purchase-invoices`
+`GET /api/v3/purchase-orders/{id}`
+
+### Required Permission Scope
+- `purchase.order.read`
+
+## 3) Create Purchase Order
+### Request
+`POST /api/v3/purchase-orders`
+
+### Required Permission Scope
+- `purchase.order.write`
 
 Body is required (JSON).
 
-Body Parameters:
+## 4) List Purchase Invoices
+### Request
+`GET /api/v3/purchase-invoices`
+
+### Required Permission Scope
+- `purchase.invoice.read`
+
+## 5) Get Purchase Invoice by ID
+### Request
+`GET /api/v3/purchase-invoices/{id}`
+
+### Required Permission Scope
+- `purchase.invoice.read`
+
+## 6) Create Purchase Invoice
+### Request
+`POST /api/v3/purchase-invoices`
+
+### Required Permission Scope
+- `purchase.invoice.write`
+
+Body is required (JSON).
+
+## 7) Void Purchase Invoice
+### Request
+`POST /api/v3/purchase-invoices/{documentNo}/void`
+
+### Required Permission Scope
+- `purchase.invoice.void`
+
+Body is supported (JSON).
+
+## 8) List Creditor Debit Notes
+### Request
+`GET /api/v3/creditor-debit-notes`
+
+### Required Permission Scope
+- `purchase.creditor_debit_note.read`
+
+## 9) Get Creditor Debit Note by ID
+### Request
+`GET /api/v3/creditor-debit-notes/{id}`
+
+### Required Permission Scope
+- `purchase.creditor_debit_note.read`
+
+## 10) Create Creditor Debit Note
+### Request
+`POST /api/v3/creditor-debit-notes`
+
+### Required Permission Scope
+- `purchase.creditor_debit_note.write`
+
+Body is required (JSON).
+
+## 11) List Creditor Credit Notes
+### Request
+`GET /api/v3/creditor-credit-notes`
+
+### Required Permission Scope
+- `purchase.creditor_credit_note.read`
+
+## 12) Get Creditor Credit Note by ID
+### Request
+`GET /api/v3/creditor-credit-notes/{id}`
+
+### Required Permission Scope
+- `purchase.creditor_credit_note.read`
+
+## 13) Create Creditor Credit Note
+### Request
+`POST /api/v3/creditor-credit-notes`
+
+### Required Permission Scope
+- `purchase.creditor_credit_note.write`
+
+Body is required (JSON).
+
+## 14) List Payment Vouchers
+### Request
+`GET /api/v3/payment-vouchers`
+
+### Required Permission Scope
+- `purchase.payment_voucher.read`
+
+## 15) Get Payment Voucher by ID
+### Request
+`GET /api/v3/payment-vouchers/{id}`
+
+### Required Permission Scope
+- `purchase.payment_voucher.read`
+
+## 16) Create Payment Voucher
+### Request
+`POST /api/v3/payment-vouchers`
+
+### Required Permission Scope
+- `purchase.payment_voucher.write`
+
+Body is required (JSON).
+
+## 17) Void Payment Voucher
+### Request
+`POST /api/v3/payment-vouchers/{documentNo}/void`
+
+### Required Permission Scope
+- `purchase.payment_voucher.void`
+
+Body is supported (JSON).
+
+## Generic Create Body Parameters
 | Field | Required | Accepted Value / Format | Notes |
 |---|---|---|---|
 | `headerarr` | Yes | object | document header |
@@ -183,266 +231,15 @@ Body Parameters:
 | `linearr[].unitprice` | No | decimal string >= 0 | unit price |
 | `linearr[].amount_netttotal` | No | decimal string >= 0 | line nett total |
 
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/purchase-invoices" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  -H "Content-Type: application/json" \
-  -d '{"headerarr":{"organization_code":"BHH","document_date":"2026-04-09","bpartner_no":"BP0001"},"linearr":[{"item_code":"ITEM001","quantity":"1"}]}'
-```
-
-### Success Response Example
+## Generic Success Shape
 ```json
 {
   "status": "OK",
-  "data": {
-    "document_id": "1-1-9001",
-    "document_no": "PI000123",
-    "msg": "Document saved successfully",
-    "updated": ""
-  },
+  "data": {},
   "meta": {
-    "execute_time_ms": 20,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 4) List Payment Vouchers
-### Request
-`GET /api/v3/payment-vouchers`
-
-### Query Parameters
-Same as `GET /api/v3/purchase-invoices`.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Same as purchase invoice list fields.
-- Includes `lines[]` with line-level `location_id/location_code/location_name` and `tax_id/tax_code/tax_rate`.
-
-### Example cURL
-```bash
-curl -G "https://<host>/api/v3/payment-vouchers" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  --data-urlencode "organization_code=BHH"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": [{ "document_id": "1-1-9002", "document_no": "PV000123", "updated": "2026-04-09 12:00:00" }],
-  "meta": { "pagination": null, "execute_time_ms": 16, "request_time": "2026-04-10 14:10:00", "response_time": "2026-04-10 14:10:00" }
-}
-```
-
-## 5) Get Payment Voucher by ID
-### Request
-`GET /api/v3/payment-vouchers/{id}`
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- Header fields from list + `updated`
-- `lines[]` detail entries
-
-### Example cURL
-```bash
-curl -X GET "https://<host>/api/v3/payment-vouchers/1-1-9002" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "document_id": "1-1-9002",
-    "document_no": "PV000123",
-    "document_date": "2026-04-09",
-    "document_status": "CO",
-    "bpartner_id": "1-1-1",
-    "bpartner_no": "BP0001",
-    "bpartner_name": "ABC Supplier",
-    "updated": "2026-04-09 12:00:00",
-    "lines": []
-  },
-  "meta": {
-    "execute_time_ms": 10,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 6) Create Payment Voucher
-### Request
-`POST /api/v3/payment-vouchers`
-
-Body is required (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `headerarr` | Yes | object | same accepted values as Purchase Invoice create |
-| `linearr` | Yes | array | same accepted values as Purchase Invoice create |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/payment-vouchers" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  -H "Content-Type: application/json" \
-  -d '{"headerarr":{"organization_code":"BHH","document_date":"2026-04-09","bpartner_no":"BP0001"},"linearr":[{"item_code":"ITEM001","quantity":"1"}]}'
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "document_id": "1-1-9002",
-    "document_no": "PV000123",
-    "msg": "Document saved successfully",
-    "updated": ""
-  },
-  "meta": {
-    "execute_time_ms": 20,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 7) Void Payment Voucher
-### Request
-`POST /api/v3/payment-vouchers/{documentNo}/void`
-
-Body is supported (JSON).
-
-Body Parameters:
-| Field | Required | Accepted Value / Format | Notes |
-|---|---|---|---|
-| `organization_id` | No | valid org id/code |
-| `organization_code` | No | valid org id/code |
-| `document_reason` | No | string | void reason/audit note |
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `msg`, `updated`
-
-### Example cURL
-```bash
-curl -X POST "https://<host>/api/v3/payment-vouchers/PV000123/void" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
-  -H "Content-Type: application/json" \
-  -d '{"organization_code":"BHH","document_reason":"Void by finance review"}'
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "document_id": "1-1-9002",
-    "document_no": "PV000123",
-    "msg": "Document voided successfully",
-    "updated": ""
-  },
-  "meta": {
-    "execute_time_ms": 17,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
-  }
-}
-```
-
-## 8) Purchase Document Lookup by Type + No
-### Request
-`GET /api/v3/purchase-documents/{type}/{documentNo}`
-
-### Query Parameters
-None.
-
-### Response Fields
-| Field | Type | Notes |
-|---|---|---|
-| `data` | object/array | Endpoint payload. See success response example for exact fields. |
-| `meta` | object | Standard metadata including timing fields. |
-
-- `document_id`, `document_no`, `document_type`, `document_date`, `document_status`
-- `bpartner_id`, `bpartner_no`, `bpartner_name`, `updated`
-
-### Example cURL
-```bash
-curl -X GET "https://<host>/api/v3/purchase-documents/PI/PI000123" \
-  -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
-```
-
-### Success Response Example
-```json
-{
-  "status": "OK",
-  "data": {
-    "document_id": "1-1-9001",
-    "document_no": "PI000123",
-    "document_type": "PI",
-    "document_date": "2026-04-09",
-    "document_status": "CO",
-    "bpartner_id": "1-1-1",
-    "bpartner_no": "BP0001",
-    "bpartner_name": "ABC Supplier",
-    "updated": "2026-04-09 11:30:00"
-  },
-  "meta": {
-    "execute_time_ms": 9,
-    "request_time": "2026-04-10 14:10:00",
-    "response_time": "2026-04-10 14:10:00"
+    "execute_time_ms": 0,
+    "request_time": "YYYY-MM-DD HH:MM:SS",
+    "response_time": "YYYY-MM-DD HH:MM:SS"
   }
 }
 ```
