@@ -230,7 +230,10 @@ How to get token:
 Use [Common List Query Parameters](#common-list-query-parameters).
 
 ### Response Fields
-Use [Common Document Response Fields (List)](#common-document-response-fields-list).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | array | Refer to [Common Document Response Fields (List)](#common-document-response-fields-list) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -321,7 +324,10 @@ curl -G "https://<host>/api/v3/purchase-orders" \
 None.
 
 ### Response Fields
-Use [Common Document Response Fields (By ID)](#common-document-response-fields-by-id).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Document Response Fields (By ID)](#common-document-response-fields-by-id) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -355,7 +361,10 @@ curl -X GET "https://<host>/api/v3/purchase-orders/1-1-9101" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -408,7 +417,10 @@ curl -X POST "https://<host>/api/v3/purchase-orders" \
 Use [Common List Query Parameters](#common-list-query-parameters).
 
 ### Response Fields
-Use [Common Document Response Fields (List)](#common-document-response-fields-list).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | array | Refer to [Common Document Response Fields (List)](#common-document-response-fields-list) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -446,7 +458,10 @@ curl -G "https://<host>/api/v3/purchase-invoices" \
 None.
 
 ### Response Fields
-Use [Common Document Response Fields (By ID)](#common-document-response-fields-by-id).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Document Response Fields (By ID)](#common-document-response-fields-by-id) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -480,7 +495,10 @@ curl -X GET "https://<host>/api/v3/purchase-invoices/1-1-9201" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -528,7 +546,10 @@ curl -X POST "https://<host>/api/v3/purchase-invoices" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -567,7 +588,10 @@ curl -X POST "https://<host>/api/v3/purchase-invoices/PI000201/void" \
 Use [Common List Query Parameters](#common-list-query-parameters).
 
 ### Response Fields
-Use [Common Document Response Fields (List)](#common-document-response-fields-list).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | array | Refer to [Common Document Response Fields (List)](#common-document-response-fields-list) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -604,7 +628,10 @@ curl -G "https://<host>/api/v3/creditor-debit-notes" \
 None.
 
 ### Response Fields
-Use [Common Document Response Fields (By ID)](#common-document-response-fields-by-id).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Document Response Fields (By ID)](#common-document-response-fields-by-id) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -638,7 +665,10 @@ curl -X GET "https://<host>/api/v3/creditor-debit-notes/1-1-9301" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -685,7 +715,10 @@ curl -X POST "https://<host>/api/v3/creditor-debit-notes" \
 Use [Common List Query Parameters](#common-list-query-parameters).
 
 ### Response Fields
-Use [Common Document Response Fields (List)](#common-document-response-fields-list).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | array | Refer to [Common Document Response Fields (List)](#common-document-response-fields-list) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -722,7 +755,10 @@ curl -G "https://<host>/api/v3/creditor-credit-notes" \
 None.
 
 ### Response Fields
-Use [Common Document Response Fields (By ID)](#common-document-response-fields-by-id).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Document Response Fields (By ID)](#common-document-response-fields-by-id) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -756,7 +792,10 @@ curl -X GET "https://<host>/api/v3/creditor-credit-notes/1-1-9401" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -803,7 +842,10 @@ curl -X POST "https://<host>/api/v3/creditor-credit-notes" \
 Use [Common List Query Parameters](#common-list-query-parameters).
 
 ### Response Fields
-Use [Common Document Response Fields (List)](#common-document-response-fields-list).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | array | Refer to [Common Document Response Fields (List)](#common-document-response-fields-list) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -840,7 +882,10 @@ curl -G "https://<host>/api/v3/payment-vouchers" \
 None.
 
 ### Response Fields
-Use [Common Document Response Fields (By ID)](#common-document-response-fields-by-id).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Document Response Fields (By ID)](#common-document-response-fields-by-id) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -874,7 +919,10 @@ curl -X GET "https://<host>/api/v3/payment-vouchers/1-1-9501" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
@@ -921,7 +969,10 @@ curl -X POST "https://<host>/api/v3/payment-vouchers" \
 None.
 
 ### Response Fields
-Use [Common Create/Void Response Fields](#common-createvoid-response-fields).
+| Field | Type | Notes |
+|---|---|---|
+| `data` | object | Refer to [Common Create/Void Response Fields](#common-createvoid-response-fields) |
+| `meta` | object | Standard metadata including timing fields |
 
 ### Example cURL
 ```bash
