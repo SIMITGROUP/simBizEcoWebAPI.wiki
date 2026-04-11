@@ -19,15 +19,15 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | `/api/v3/business-partners` | GET | List business partners |
-| 2 | `/api/v3/business-partners/{id}` | GET | Get business partner by id |
-| 3 | `/api/v3/business-partners/by-no/{bpartnerNo}` | GET | Get business partner by no |
-| 4 | `/api/v3/business-partners/groups` | GET | List business partner groups |
-| 5 | `/api/v3/business-partners/industries` | GET | List business partner industries |
-| 6 | `/api/v3/business-partners` | POST | Create business partner |
-| 7 | `/api/v3/business-partners/{id}` | PATCH | Update business partner |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/business-partners`](#1-list-business-partners) | GET | List business partners | `bpartner.master.read` |
+| 2 | [`/api/v3/business-partners/{id}`](#2-get-business-partner-by-id) | GET | Get business partner by id | `bpartner.master.read` |
+| 3 | [`/api/v3/business-partners/by-no/{bpartnerNo}`](#3-get-business-partner-by-no) | GET | Get business partner by no | `bpartner.master.read` |
+| 4 | [`/api/v3/business-partners/groups`](#4-list-business-partner-groups) | GET | List business partner groups | `bpartner.groups.read` |
+| 5 | [`/api/v3/business-partners/industries`](#5-list-business-partner-industries) | GET | List business partner industries | `bpartner.industries.read` |
+| 6 | [`/api/v3/business-partners`](#6-create-business-partner) | POST | Create business partner | `bpartner.master.create` |
+| 7 | [`/api/v3/business-partners/{id}`](#7-update-business-partner) | PATCH | Update business partner | `bpartner.master.update` |
 
 ## 1) List Business Partners
 ### Request
@@ -38,8 +38,8 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 |---|---|---|---|
 | `page` | int | No | default `1` |
 | `per_page` | int | No | default `50`, max `200` |
-| `all` | string | No |
-| `paginate` | string | No |
+| `all` | string | No | `all=1` to return non-paginated list |
+| `paginate` | string | No | `paginate=0` to disable pagination |
 | `q` | string | No | broad search by no/name/alternate/company |
 | `bpartner_id` | string | No | exact id |
 | `bpartner_no` | string | No | exact no |
@@ -48,10 +48,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `group_code` | string | No | exact group code |
 | `industry_id` | string | No | exact industry id |
 | `industry_code` | string | No | exact industry code |
-| `alternate_name` | string | No |
-| `alternatename` | string | No |
-| `company_no` | string | No |
-| `companyno` | string | No |
+| `alternate_name` | string | No | partial alternate name |
+| `alternatename` | string | No | alias of `alternate_name` |
+| `company_no` | string | No | partial company no |
+| `companyno` | string | No | alias of `company_no` |
 | `currency_code` | string | No | exact currency |
 | `is_active` | string | No | `1/0/true/false/yes/no` |
 | `is_debtor` | string | No | `1/0/true/false/yes/no` |
@@ -59,10 +59,10 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `updated_from` | datetime | No | updated range start |
 | `updated_to` | datetime | No | updated range end |
 | `with_details` | string | No | `1/true/yes` to include `address[]` and `contact[]` in list rows |
-| `organization_id` | string | No |
-| `org_id` | string | No |
-| `organization_code` | string | No |
-| `org_code` | string | No |
+| `organization_id` | string | No | org filter by id |
+| `org_id` | string | No | alias of `organization_id` |
+| `organization_code` | string | No | org filter by code |
+| `org_code` | string | No | alias of `organization_code` |
 
 ### Response Fields
 | Field | Type | Notes |
