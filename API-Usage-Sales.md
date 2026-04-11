@@ -20,41 +20,41 @@ How to get token:
 
 ## Endpoint Summary
 ### Sales Orders
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/sales-orders`](#1-list-sales-orders) | GET | List sales orders |
-| 2 | [`/api/v3/sales-orders/{id}`](#2-get-sales-order-by-id) | GET | Get sales order by id |
-| 3 | [`/api/v3/sales-orders`](#3-create-sales-order) | POST | Create sales order |
-| 4 | [`/api/v3/sales-orders/{documentNo}/void`](#4-void-sales-order) | POST | Void sales order |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/sales-orders`](#1-list-sales-orders) | GET | List sales orders | `sales.orders.read` |
+| 2 | [`/api/v3/sales-orders/{id}`](#2-get-sales-order-by-id) | GET | Get sales order by id | `sales.orders.read` |
+| 3 | [`/api/v3/sales-orders`](#3-create-sales-order) | POST | Create sales order | `sales.orders.create` |
+| 4 | [`/api/v3/sales-orders/{documentNo}/void`](#4-void-sales-order) | POST | Void sales order | `sales.orders.void` |
 
 ### Sales Invoices
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/sales-invoices`](#5-list-sales-invoices) | GET | List sales invoices |
-| 2 | [`/api/v3/sales-invoices/{id}`](#6-get-sales-invoice-by-id) | GET | Get sales invoice by id |
-| 3 | [`/api/v3/sales-invoices`](#7-create-sales-invoice) | POST | Create sales invoice |
-| 4 | [`/api/v3/sales-invoices/{documentNo}/void`](#8-void-sales-invoice) | POST | Void sales invoice |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/sales-invoices`](#5-list-sales-invoices) | GET | List sales invoices | `sales.invoices.read` |
+| 2 | [`/api/v3/sales-invoices/{id}`](#6-get-sales-invoice-by-id) | GET | Get sales invoice by id | `sales.invoices.read` |
+| 3 | [`/api/v3/sales-invoices`](#7-create-sales-invoice) | POST | Create sales invoice | `sales.invoices.create` |
+| 4 | [`/api/v3/sales-invoices/{documentNo}/void`](#8-void-sales-invoice) | POST | Void sales invoice | `sales.invoices.void` |
 
 ### Debtor Credit Notes
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/debtor-credit-notes`](#9-list-debtor-credit-notes) | GET | List debtor credit notes |
-| 2 | [`/api/v3/debtor-credit-notes/{id}`](#10-get-debtor-credit-note-by-id) | GET | Get debtor credit note by id |
-| 3 | [`/api/v3/debtor-credit-notes`](#11-create-debtor-credit-note) | POST | Create debtor credit note |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/debtor-credit-notes`](#9-list-debtor-credit-notes) | GET | List debtor credit notes | `sales.debtor-credit-notes.read` |
+| 2 | [`/api/v3/debtor-credit-notes/{id}`](#10-get-debtor-credit-note-by-id) | GET | Get debtor credit note by id | `sales.debtor-credit-notes.read` |
+| 3 | [`/api/v3/debtor-credit-notes`](#11-create-debtor-credit-note) | POST | Create debtor credit note | `sales.debtor-credit-notes.create` |
 
 ### Debtor Debit Notes
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/debtor-debit-notes`](#12-list-debtor-debit-notes) | GET | List debtor debit notes |
-| 2 | [`/api/v3/debtor-debit-notes/{id}`](#13-get-debtor-debit-note-by-id) | GET | Get debtor debit note by id |
-| 3 | [`/api/v3/debtor-debit-notes`](#14-create-debtor-debit-note) | POST | Create debtor debit note |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/debtor-debit-notes`](#12-list-debtor-debit-notes) | GET | List debtor debit notes | `sales.debtor-debit-notes.read` |
+| 2 | [`/api/v3/debtor-debit-notes/{id}`](#13-get-debtor-debit-note-by-id) | GET | Get debtor debit note by id | `sales.debtor-debit-notes.read` |
+| 3 | [`/api/v3/debtor-debit-notes`](#14-create-debtor-debit-note) | POST | Create debtor debit note | `sales.debtor-debit-notes.create` |
 
 ### Official Receipts
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/official-receipts`](#15-list-official-receipts) | GET | List official receipts |
-| 2 | [`/api/v3/official-receipts/{id}`](#16-get-official-receipt-by-id) | GET | Get official receipt by id |
-| 3 | [`/api/v3/official-receipts`](#17-create-official-receipt) | POST | Create official receipt |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/official-receipts`](#15-list-official-receipts) | GET | List official receipts | `sales.official-receipts.read` |
+| 2 | [`/api/v3/official-receipts/{id}`](#16-get-official-receipt-by-id) | GET | Get official receipt by id | `sales.official-receipts.read` |
+| 3 | [`/api/v3/official-receipts`](#17-create-official-receipt) | POST | Create official receipt | `sales.official-receipts.create` |
 
 ## 1) List Sales Orders
 ### Request
