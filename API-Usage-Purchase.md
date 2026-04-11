@@ -20,24 +20,24 @@ How to get token:
 
 ## Endpoint Summary
 ### Purchase Invoices
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/purchase-invoices`](#1-list-purchase-invoices) | GET | List purchase invoices |
-| 2 | [`/api/v3/purchase-invoices/{id}`](#2-get-purchase-invoice-by-id) | GET | Get purchase invoice by id |
-| 3 | [`/api/v3/purchase-invoices`](#3-create-purchase-invoice) | POST | Create purchase invoice |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/purchase-invoices`](#1-list-purchase-invoices) | GET | List purchase invoices | `purchase.invoices.read` |
+| 2 | [`/api/v3/purchase-invoices/{id}`](#2-get-purchase-invoice-by-id) | GET | Get purchase invoice by id | `purchase.invoices.read` |
+| 3 | [`/api/v3/purchase-invoices`](#3-create-purchase-invoice) | POST | Create purchase invoice | `purchase.invoices.create` |
 
 ### Payment Vouchers
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/payment-vouchers`](#4-list-payment-vouchers) | GET | List payment vouchers |
-| 2 | [`/api/v3/payment-vouchers/{id}`](#5-get-payment-voucher-by-id) | GET | Get payment voucher by id |
-| 3 | [`/api/v3/payment-vouchers`](#6-create-payment-voucher) | POST | Create payment voucher |
-| 4 | [`/api/v3/payment-vouchers/{documentNo}/void`](#7-void-payment-voucher) | POST | Void payment voucher |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/payment-vouchers`](#4-list-payment-vouchers) | GET | List payment vouchers | `purchase.payment-vouchers.read` |
+| 2 | [`/api/v3/payment-vouchers/{id}`](#5-get-payment-voucher-by-id) | GET | Get payment voucher by id | `purchase.payment-vouchers.read` |
+| 3 | [`/api/v3/payment-vouchers`](#6-create-payment-voucher) | POST | Create payment voucher | `purchase.payment-vouchers.create` |
+| 4 | [`/api/v3/payment-vouchers/{documentNo}/void`](#7-void-payment-voucher) | POST | Void payment voucher | `purchase.payment-vouchers.void` |
 
 ### Document Lookup
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/purchase-documents/{type}/{documentNo}`](#8-purchase-document-lookup-by-type-no) | GET | Lookup purchase document by type+no |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/purchase-documents/{type}/{documentNo}`](#8-purchase-document-lookup-by-type-no) | GET | Lookup purchase document by type+no | `purchase.documents.read` |
 
 ## 1) List Purchase Invoices
 ### Request
