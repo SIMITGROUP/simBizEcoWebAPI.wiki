@@ -9,7 +9,6 @@ All inventory endpoints are protected.
 
 Required headers:
 - `Authorization: Bearer <token>`
-- `x-uid: <uid>`
 
 How to get token:
 - [API Usage - Auth and System: 1) Get Token](API-Usage-Auth-System#1-get-token)
@@ -19,19 +18,22 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 - `YYYY-MM-DD HH:MM:SS`
 
 ## Endpoint Summary
-| No. | Endpoint | Method | Purpose |
-|---:|---|---|---|
-| 1 | [`/api/v3/inventory/items`](#1-list-inventory-items) | GET | List inventory items |
-| 2 | [`/api/v3/inventory/items/{id}`](#2-get-item-by-id) | GET | Get item by id |
-| 3 | [`/api/v3/inventory/items/by-code/{itemCode}`](#3-get-item-by-code) | GET | Get item by code |
-| 4 | [`/api/v3/inventory/items/by-barcode/{barcode}`](#4-get-item-by-barcode) | GET | Get item by barcode |
-| 5 | [`/api/v3/inventory/reference-data/{resource}`](#5-reference-data) | GET | Get reference lists |
-| 6 | [`/api/v3/inventory/items`](#6-create-item) | POST | Create item |
-| 7 | [`/api/v3/inventory/items/{id}`](#7-update-item) | PATCH | Update item |
+| No. | Endpoint | Method | Purpose | Required Permission Scope |
+|---:|---|---|---|---|
+| 1 | [`/api/v3/inventory/items`](#1-list-inventory-items) | GET | List inventory items | `inventory.item.read` |
+| 2 | [`/api/v3/inventory/items/{id}`](#2-get-item-by-id) | GET | Get item by id | `inventory.item.read` |
+| 3 | [`/api/v3/inventory/items/by-code/{itemCode}`](#3-get-item-by-code) | GET | Get item by code | `inventory.item.read` |
+| 4 | [`/api/v3/inventory/items/by-barcode/{barcode}`](#4-get-item-by-barcode) | GET | Get item by barcode | `inventory.item.read` |
+| 5 | [`/api/v3/inventory/reference-data/{resource}`](#5-reference-data) | GET | Get reference lists | `inventory.reference.read` |
+| 6 | [`/api/v3/inventory/items`](#6-create-item) | POST | Create item | `inventory.item.write` |
+| 7 | [`/api/v3/inventory/items/{id}`](#7-update-item) | PATCH | Update item | `inventory.item.write` |
 
 ## 1) List Inventory Items
 ### Request
 `GET /api/v3/inventory/items`
+
+### Required Permission Scope
+- `inventory.item.read`
 
 ### Query Parameters
 | Parameter | Type | Required | Notes |
@@ -127,7 +129,6 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 ```bash
 curl -G "https://<host>/api/v3/inventory/items" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "organization_code=BHH" \
   --data-urlencode "q=ITEM" \
   --data-urlencode "is_stock=1" \
@@ -228,6 +229,9 @@ curl -G "https://<host>/api/v3/inventory/items" \
 ### Request
 `GET /api/v3/inventory/items/{id}`
 
+### Required Permission Scope
+- `inventory.item.read`
+
 ### Query Parameters
 None.
 
@@ -292,7 +296,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/inventory/items/1-1-10" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -377,6 +381,9 @@ curl -X GET "https://<host>/api/v3/inventory/items/1-1-10" \
 ### Request
 `GET /api/v3/inventory/items/by-code/{itemCode}`
 
+### Required Permission Scope
+- `inventory.item.read`
+
 ### Query Parameters
 None.
 
@@ -392,7 +399,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/inventory/items/by-code/ITEM001" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -477,6 +484,9 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-code/ITEM001" \
 ### Request
 `GET /api/v3/inventory/items/by-barcode/{barcode}`
 
+### Required Permission Scope
+- `inventory.item.read`
+
 ### Query Parameters
 None.
 
@@ -492,7 +502,7 @@ None.
 ```bash
 curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support"
+ 
 ```
 
 ### Success Response Example
@@ -577,6 +587,16 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
 ### Request
 `GET /api/v3/inventory/reference-data/{resource}`
 
+### Required Permission Scope
+- `inventory.reference.read`
+
+### Allowed Resource Values
+- `categories`
+- `brands`
+- `types`
+- `uoms`
+- `locations`
+
 ### Query Parameters
 | Parameter | Type | Required | Notes |
 |---|---|---|---|
@@ -597,7 +617,6 @@ curl -X GET "https://<host>/api/v3/inventory/items/by-barcode/9551234567890" \
 ```bash
 curl -G "https://<host>/api/v3/inventory/reference-data/categories" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   --data-urlencode "organization_code=BHH"
 ```
 
@@ -619,6 +638,9 @@ curl -G "https://<host>/api/v3/inventory/reference-data/categories" \
 ## 6) Create Item
 ### Request
 `POST /api/v3/inventory/items`
+
+### Required Permission Scope
+- `inventory.item.write`
 
 Body is required (JSON).
 
@@ -656,7 +678,6 @@ None.
 ```bash
 curl -X POST "https://<host>/api/v3/inventory/items" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "organization_code": "BHH",
@@ -700,6 +721,9 @@ curl -X POST "https://<host>/api/v3/inventory/items" \
 ### Request
 `PATCH /api/v3/inventory/items/{id}`
 
+### Required Permission Scope
+- `inventory.item.write`
+
 `{id}` is the target item id.  
 Body is required (JSON) and carries changed values.
 
@@ -736,7 +760,6 @@ None.
 ```bash
 curl -X PATCH "https://<host>/api/v3/inventory/items/1-1-10" \
   -H "Authorization: Bearer <token>" \
-  -H "x-uid: support" \
   -H "Content-Type: application/json" \
   -d '{
     "organization_code": "BHH",
