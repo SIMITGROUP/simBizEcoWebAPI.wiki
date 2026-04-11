@@ -105,6 +105,9 @@ How to get token:
 | `data[].bpartner_id` | string | business partner id |
 | `data[].bpartner_no` | string | business partner no |
 | `data[].bpartner_name` | string | business partner name |
+| `data[].salesagent_id` | string | sales agent id |
+| `data[].salesagent_no` | string | sales agent no |
+| `data[].salesagent_name` | string | sales agent name |
 | `data[].currency_code` | string | currency code |
 | `data[].currency_name` | string | currency name |
 | `data[].currency_rate` | string/number | currency rate |
@@ -114,6 +117,8 @@ How to get token:
 | `data[].total_nett_amount` | string/number | nett total amount |
 | `data[].line_count` | int | number of document lines |
 | `data[].lines[]` | array | document lines |
+| `data[].lines[].uom_id` | string | line uom id |
+| `data[].lines[].subtotal` | string/number | line subtotal amount |
 | `data[].lines[].location_id` | string | line location id |
 | `data[].lines[].location_code` | string | line location code |
 | `data[].lines[].location_name` | string | line location name |
@@ -153,6 +158,9 @@ curl -G "https://<host>/api/v3/sales-orders" \
       "bpartner_id": "1-1-1",
       "bpartner_no": "BP0001",
       "bpartner_name": "ABC Trading",
+      "salesagent_id": "1-1-900",
+      "salesagent_no": "SA0001",
+      "salesagent_name": "John Agent",
       "organization_id": "1",
       "organization_code": "BHH",
       "organization_name": "BHH",
@@ -177,9 +185,11 @@ curl -G "https://<host>/api/v3/sales-orders" \
           "item_code": "ITEM001",
           "item_name": "Sample Item",
           "quantity": "2.0000",
+          "uom_id": "1-1-400",
           "uom_code": "PCS",
           "unit_price": "50.0000",
           "discount": "0.00",
+          "subtotal": "100.00",
           "tax_amount": "0.00",
           "nett_total": "100.00",
           "location_id": "1-1-500",
@@ -236,6 +246,9 @@ None.
 | `data.bpartner_id` | string | business partner id |
 | `data.bpartner_no` | string | business partner no |
 | `data.bpartner_name` | string | business partner name |
+| `data.salesagent_id` | string | sales agent id |
+| `data.salesagent_no` | string | sales agent no |
+| `data.salesagent_name` | string | sales agent name |
 | `data.currency_code` | string | currency code |
 | `data.currency_name` | string | currency name |
 | `data.currency_rate` | string/number | currency rate |
@@ -252,8 +265,10 @@ None.
 | `data.lines[].item_code` | string | item code |
 | `data.lines[].item_name` | string | item name |
 | `data.lines[].quantity` | string/number | quantity |
+| `data.lines[].uom_id` | string | uom id |
 | `data.lines[].uom_code` | string | uom code |
 | `data.lines[].unit_price` | string/number | unit price |
+| `data.lines[].subtotal` | string/number | line subtotal amount |
 | `data.lines[].discount` | string/number | discount |
 | `data.lines[].tax_amount` | string/number | tax amount |
 | `data.lines[].nett_total` | string/number | line nett total |
@@ -291,6 +306,9 @@ curl -X GET "https://<host>/api/v3/sales-orders/1-1-8001" \
     "bpartner_id": "1-1-1",
     "bpartner_no": "BP0001",
     "bpartner_name": "ABC Trading",
+    "salesagent_id": "1-1-900",
+    "salesagent_no": "SA0001",
+    "salesagent_name": "John Agent",
     "currency_code": "MYR",
     "currency_name": "Malaysian Ringgit",
     "currency_rate": "1.000000",
@@ -307,8 +325,11 @@ curl -X GET "https://<host>/api/v3/sales-orders/1-1-8001" \
         "item_code": "ITEM001",
         "item_name": "Sample Item",
         "quantity": "1.0000",
+        "uom_id": "1-1-400",
         "uom_code": "Unit",
         "unit_price": "100.00",
+        "subtotal": "100.00",
+        "discount": "0.00",
         "tax_amount": "0.00",
         "nett_total": "100.00",
         "updated": "2026-04-09 10:20:00"
