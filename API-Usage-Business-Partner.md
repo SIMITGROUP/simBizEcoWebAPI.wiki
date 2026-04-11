@@ -88,6 +88,64 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].organization_code` | string | organization code |
 | `data[].organization_name` | string | organization name |
 | `data[].currency_code` | string | currency code |
+| `data[].companyno` | string | company registration no |
+| `data[].gstno` | string | SST/GST registration no |
+| `data[].source_identity` | string | source identity / TIN reference |
+| `data[].bankname` | string | bank name |
+| `data[].bankswiftcode` | string | bank swift code |
+| `data[].bankaccountno` | string | bank account no |
+| `data[].bankaccountname` | string | bank account name |
+| `data[].bp_girobankname` | string | giro bank name |
+| `data[].bp_girobankaccountno` | string | giro bank account no |
+| `data[].shortremarks` | string | short remarks |
+| `data[].description` | string | description |
+| `data[].tooltips` | string | tooltip text |
+| `data[].bpartnerline_id` | string | BP line id |
+| `data[].deliveryterm_id` | string | delivery term id |
+| `data[].deliveryterm_code` | string | delivery term code |
+| `data[].deliveryterm_name` | string | delivery term name |
+| `data[].tax_id` | string | tax id |
+| `data[].tax_code` | string | tax code |
+| `data[].tax_name` | string | tax name |
+| `data[].tax_rate` | string/number | tax rate |
+| `data[].salesterms_id` | string | sales term id |
+| `data[].salesterms_code` | string | sales term code |
+| `data[].salesterms_name` | string | sales term name |
+| `data[].salesterms_days` | string/int | sales term days |
+| `data[].purchaseterms_id` | string | purchase term id |
+| `data[].purchaseterms_code` | string | purchase term code |
+| `data[].purchaseterms_name` | string | purchase term name |
+| `data[].purchaseterms_days` | string/int | purchase term days |
+| `data[].salespricetag_id` | string | sales price tag id |
+| `data[].salespricetag_code` | string | sales price tag code |
+| `data[].salespricetag_name` | string | sales price tag name |
+| `data[].purchasepricetag_id` | string | purchase price tag id |
+| `data[].purchasepricetag_code` | string | purchase price tag code |
+| `data[].purchasepricetag_name` | string | purchase price tag name |
+| `data[].debtoraccounts_id` | string | debtor account id |
+| `data[].debtoraccounts_code` | string | debtor account code |
+| `data[].debtoraccounts_name` | string | debtor account name |
+| `data[].creditoraccounts_id` | string | creditor account id |
+| `data[].creditoraccounts_code` | string | creditor account code |
+| `data[].creditoraccounts_name` | string | creditor account name |
+| `data[].termcontrol` | string | active term control flag (`1`/`0`) |
+| `data[].issuspenddebtor` | string | suspend debtor usage flag (`1`/`0`) |
+| `data[].issuspendcreditor` | string | suspend creditor usage flag (`1`/`0`) |
+| `data[].purchaselimit` | string/number | purchase limit |
+| `data[].saleslimit` | string/number | sales limit |
+| `data[].iscontrolsaleslimit` | string | active sales limit control (`1`/`0`) |
+| `data[].iscontrolsalesterm` | string | active sales term control (`1`/`0`) |
+| `data[].iscontrolpurchaselimit` | string | active purchase limit control (`1`/`0`) |
+| `data[].iscontrolpurchaseterm` | string | active purchase term control (`1`/`0`) |
+| `data[].istransporter` | string | transporter flag (`1`/`0`) |
+| `data[].isprospect` | string | prospect flag (`1`/`0`) |
+| `data[].isdealer` | string | dealer flag (`1`/`0`) |
+| `data[].linkorganization_id` | string | linked organization id |
+| `data[].linkorganization_code` | string | linked organization code |
+| `data[].linkorganization_name` | string | linked organization name |
+| `data[].linkbranch_id` | string | linked branch id |
+| `data[].linkbranch_code` | string | linked branch code |
+| `data[].linkbranch_name` | string | linked branch name |
 | `data[].isdebtor` | string | debtor flag (`1`/`0`) |
 | `data[].iscreditor` | string | creditor flag (`1`/`0`) |
 | `data[].isactive` | string | active flag (`1`/`0`) |
@@ -177,6 +235,64 @@ curl -G "https://<host>/api/v3/business-partners" \
       "organization_code": "BHH",
       "organization_name": "BHH Main",
       "currency_code": "MYR",
+      "companyno": "202001234567",
+      "gstno": "SST-001122",
+      "source_identity": "TIN-1234567890",
+      "bankname": "ABC Bank",
+      "bankswiftcode": "ABCMYKL",
+      "bankaccountno": "123456789",
+      "bankaccountname": "ABC Trading",
+      "bp_girobankname": "",
+      "bp_girobankaccountno": "",
+      "shortremarks": "",
+      "description": "",
+      "tooltips": "",
+      "bpartnerline_id": "1-1-1-1",
+      "deliveryterm_id": "1-1-10",
+      "deliveryterm_code": "IMMEDIATE",
+      "deliveryterm_name": "Immediate",
+      "tax_id": "1-1-700",
+      "tax_code": "SR",
+      "tax_name": "Standard Rated",
+      "tax_rate": "8.00",
+      "salesterms_id": "1-1-801",
+      "salesterms_code": "30D",
+      "salesterms_name": "30 Days",
+      "salesterms_days": "30",
+      "purchaseterms_id": "",
+      "purchaseterms_code": "",
+      "purchaseterms_name": "",
+      "purchaseterms_days": "",
+      "salespricetag_id": "",
+      "salespricetag_code": "",
+      "salespricetag_name": "",
+      "purchasepricetag_id": "",
+      "purchasepricetag_code": "",
+      "purchasepricetag_name": "",
+      "debtoraccounts_id": "1-1-100",
+      "debtoraccounts_code": "1100-000",
+      "debtoraccounts_name": "Trade Debtor",
+      "creditoraccounts_id": "",
+      "creditoraccounts_code": "",
+      "creditoraccounts_name": "",
+      "termcontrol": "1",
+      "issuspenddebtor": "0",
+      "issuspendcreditor": "0",
+      "purchaselimit": "0.00",
+      "saleslimit": "10000.00",
+      "iscontrolsaleslimit": "1",
+      "iscontrolsalesterm": "1",
+      "iscontrolpurchaselimit": "0",
+      "iscontrolpurchaseterm": "0",
+      "istransporter": "0",
+      "isprospect": "0",
+      "isdealer": "0",
+      "linkorganization_id": "",
+      "linkorganization_code": "",
+      "linkorganization_name": "",
+      "linkbranch_id": "",
+      "linkbranch_code": "",
+      "linkbranch_name": "",
       "isdebtor": "1",
       "iscreditor": "0",
       "isactive": "1",
@@ -276,6 +392,64 @@ None.
 | `data.organization_code` | string | organization code |
 | `data.organization_name` | string | organization name |
 | `data.currency_code` | string | currency code |
+| `data.companyno` | string | company registration no |
+| `data.gstno` | string | SST/GST registration no |
+| `data.source_identity` | string | source identity / TIN reference |
+| `data.bankname` | string | bank name |
+| `data.bankswiftcode` | string | bank swift code |
+| `data.bankaccountno` | string | bank account no |
+| `data.bankaccountname` | string | bank account name |
+| `data.bp_girobankname` | string | giro bank name |
+| `data.bp_girobankaccountno` | string | giro bank account no |
+| `data.shortremarks` | string | short remarks |
+| `data.description` | string | description |
+| `data.tooltips` | string | tooltip text |
+| `data.bpartnerline_id` | string | BP line id |
+| `data.deliveryterm_id` | string | delivery term id |
+| `data.deliveryterm_code` | string | delivery term code |
+| `data.deliveryterm_name` | string | delivery term name |
+| `data.tax_id` | string | tax id |
+| `data.tax_code` | string | tax code |
+| `data.tax_name` | string | tax name |
+| `data.tax_rate` | string/number | tax rate |
+| `data.salesterms_id` | string | sales term id |
+| `data.salesterms_code` | string | sales term code |
+| `data.salesterms_name` | string | sales term name |
+| `data.salesterms_days` | string/int | sales term days |
+| `data.purchaseterms_id` | string | purchase term id |
+| `data.purchaseterms_code` | string | purchase term code |
+| `data.purchaseterms_name` | string | purchase term name |
+| `data.purchaseterms_days` | string/int | purchase term days |
+| `data.salespricetag_id` | string | sales price tag id |
+| `data.salespricetag_code` | string | sales price tag code |
+| `data.salespricetag_name` | string | sales price tag name |
+| `data.purchasepricetag_id` | string | purchase price tag id |
+| `data.purchasepricetag_code` | string | purchase price tag code |
+| `data.purchasepricetag_name` | string | purchase price tag name |
+| `data.debtoraccounts_id` | string | debtor account id |
+| `data.debtoraccounts_code` | string | debtor account code |
+| `data.debtoraccounts_name` | string | debtor account name |
+| `data.creditoraccounts_id` | string | creditor account id |
+| `data.creditoraccounts_code` | string | creditor account code |
+| `data.creditoraccounts_name` | string | creditor account name |
+| `data.termcontrol` | string | active term control flag (`1`/`0`) |
+| `data.issuspenddebtor` | string | suspend debtor usage flag (`1`/`0`) |
+| `data.issuspendcreditor` | string | suspend creditor usage flag (`1`/`0`) |
+| `data.purchaselimit` | string/number | purchase limit |
+| `data.saleslimit` | string/number | sales limit |
+| `data.iscontrolsaleslimit` | string | active sales limit control (`1`/`0`) |
+| `data.iscontrolsalesterm` | string | active sales term control (`1`/`0`) |
+| `data.iscontrolpurchaselimit` | string | active purchase limit control (`1`/`0`) |
+| `data.iscontrolpurchaseterm` | string | active purchase term control (`1`/`0`) |
+| `data.istransporter` | string | transporter flag (`1`/`0`) |
+| `data.isprospect` | string | prospect flag (`1`/`0`) |
+| `data.isdealer` | string | dealer flag (`1`/`0`) |
+| `data.linkorganization_id` | string | linked organization id |
+| `data.linkorganization_code` | string | linked organization code |
+| `data.linkorganization_name` | string | linked organization name |
+| `data.linkbranch_id` | string | linked branch id |
+| `data.linkbranch_code` | string | linked branch code |
+| `data.linkbranch_name` | string | linked branch name |
 | `data.isdebtor` | string | debtor flag (`1`/`0`) |
 | `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
@@ -359,6 +533,64 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
     "organization_code": "BHH",
     "organization_name": "BHH Main",
     "currency_code": "MYR",
+    "companyno": "202001234567",
+    "gstno": "SST-001122",
+    "source_identity": "TIN-1234567890",
+    "bankname": "ABC Bank",
+    "bankswiftcode": "ABCMYKL",
+    "bankaccountno": "123456789",
+    "bankaccountname": "ABC Trading",
+    "bp_girobankname": "",
+    "bp_girobankaccountno": "",
+    "shortremarks": "",
+    "description": "",
+    "tooltips": "",
+    "bpartnerline_id": "1-1-1-1",
+    "deliveryterm_id": "1-1-10",
+    "deliveryterm_code": "IMMEDIATE",
+    "deliveryterm_name": "Immediate",
+    "tax_id": "1-1-700",
+    "tax_code": "SR",
+    "tax_name": "Standard Rated",
+    "tax_rate": "8.00",
+    "salesterms_id": "1-1-801",
+    "salesterms_code": "30D",
+    "salesterms_name": "30 Days",
+    "salesterms_days": "30",
+    "purchaseterms_id": "",
+    "purchaseterms_code": "",
+    "purchaseterms_name": "",
+    "purchaseterms_days": "",
+    "salespricetag_id": "",
+    "salespricetag_code": "",
+    "salespricetag_name": "",
+    "purchasepricetag_id": "",
+    "purchasepricetag_code": "",
+    "purchasepricetag_name": "",
+    "debtoraccounts_id": "1-1-100",
+    "debtoraccounts_code": "1100-000",
+    "debtoraccounts_name": "Trade Debtor",
+    "creditoraccounts_id": "",
+    "creditoraccounts_code": "",
+    "creditoraccounts_name": "",
+    "termcontrol": "1",
+    "issuspenddebtor": "0",
+    "issuspendcreditor": "0",
+    "purchaselimit": "0.00",
+    "saleslimit": "10000.00",
+    "iscontrolsaleslimit": "1",
+    "iscontrolsalesterm": "1",
+    "iscontrolpurchaselimit": "0",
+    "iscontrolpurchaseterm": "0",
+    "istransporter": "0",
+    "isprospect": "0",
+    "isdealer": "0",
+    "linkorganization_id": "",
+    "linkorganization_code": "",
+    "linkorganization_name": "",
+    "linkbranch_id": "",
+    "linkbranch_code": "",
+    "linkbranch_name": "",
     "isdebtor": "1",
     "iscreditor": "0",
     "updated": "2026-04-09 10:15:00",
@@ -455,6 +687,64 @@ None.
 | `data.organization_code` | string | organization code |
 | `data.organization_name` | string | organization name |
 | `data.currency_code` | string | currency code |
+| `data.companyno` | string | company registration no |
+| `data.gstno` | string | SST/GST registration no |
+| `data.source_identity` | string | source identity / TIN reference |
+| `data.bankname` | string | bank name |
+| `data.bankswiftcode` | string | bank swift code |
+| `data.bankaccountno` | string | bank account no |
+| `data.bankaccountname` | string | bank account name |
+| `data.bp_girobankname` | string | giro bank name |
+| `data.bp_girobankaccountno` | string | giro bank account no |
+| `data.shortremarks` | string | short remarks |
+| `data.description` | string | description |
+| `data.tooltips` | string | tooltip text |
+| `data.bpartnerline_id` | string | BP line id |
+| `data.deliveryterm_id` | string | delivery term id |
+| `data.deliveryterm_code` | string | delivery term code |
+| `data.deliveryterm_name` | string | delivery term name |
+| `data.tax_id` | string | tax id |
+| `data.tax_code` | string | tax code |
+| `data.tax_name` | string | tax name |
+| `data.tax_rate` | string/number | tax rate |
+| `data.salesterms_id` | string | sales term id |
+| `data.salesterms_code` | string | sales term code |
+| `data.salesterms_name` | string | sales term name |
+| `data.salesterms_days` | string/int | sales term days |
+| `data.purchaseterms_id` | string | purchase term id |
+| `data.purchaseterms_code` | string | purchase term code |
+| `data.purchaseterms_name` | string | purchase term name |
+| `data.purchaseterms_days` | string/int | purchase term days |
+| `data.salespricetag_id` | string | sales price tag id |
+| `data.salespricetag_code` | string | sales price tag code |
+| `data.salespricetag_name` | string | sales price tag name |
+| `data.purchasepricetag_id` | string | purchase price tag id |
+| `data.purchasepricetag_code` | string | purchase price tag code |
+| `data.purchasepricetag_name` | string | purchase price tag name |
+| `data.debtoraccounts_id` | string | debtor account id |
+| `data.debtoraccounts_code` | string | debtor account code |
+| `data.debtoraccounts_name` | string | debtor account name |
+| `data.creditoraccounts_id` | string | creditor account id |
+| `data.creditoraccounts_code` | string | creditor account code |
+| `data.creditoraccounts_name` | string | creditor account name |
+| `data.termcontrol` | string | active term control flag (`1`/`0`) |
+| `data.issuspenddebtor` | string | suspend debtor usage flag (`1`/`0`) |
+| `data.issuspendcreditor` | string | suspend creditor usage flag (`1`/`0`) |
+| `data.purchaselimit` | string/number | purchase limit |
+| `data.saleslimit` | string/number | sales limit |
+| `data.iscontrolsaleslimit` | string | active sales limit control (`1`/`0`) |
+| `data.iscontrolsalesterm` | string | active sales term control (`1`/`0`) |
+| `data.iscontrolpurchaselimit` | string | active purchase limit control (`1`/`0`) |
+| `data.iscontrolpurchaseterm` | string | active purchase term control (`1`/`0`) |
+| `data.istransporter` | string | transporter flag (`1`/`0`) |
+| `data.isprospect` | string | prospect flag (`1`/`0`) |
+| `data.isdealer` | string | dealer flag (`1`/`0`) |
+| `data.linkorganization_id` | string | linked organization id |
+| `data.linkorganization_code` | string | linked organization code |
+| `data.linkorganization_name` | string | linked organization name |
+| `data.linkbranch_id` | string | linked branch id |
+| `data.linkbranch_code` | string | linked branch code |
+| `data.linkbranch_name` | string | linked branch name |
 | `data.isdebtor` | string | debtor flag (`1`/`0`) |
 | `data.iscreditor` | string | creditor flag (`1`/`0`) |
 | `data.updated` | datetime string | `YYYY-MM-DD HH:MM:SS` or empty |
@@ -538,6 +828,64 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
     "organization_code": "BHH",
     "organization_name": "BHH Main",
     "currency_code": "MYR",
+    "companyno": "202001234567",
+    "gstno": "SST-001122",
+    "source_identity": "TIN-1234567890",
+    "bankname": "ABC Bank",
+    "bankswiftcode": "ABCMYKL",
+    "bankaccountno": "123456789",
+    "bankaccountname": "ABC Trading",
+    "bp_girobankname": "",
+    "bp_girobankaccountno": "",
+    "shortremarks": "",
+    "description": "",
+    "tooltips": "",
+    "bpartnerline_id": "1-1-1-1",
+    "deliveryterm_id": "1-1-10",
+    "deliveryterm_code": "IMMEDIATE",
+    "deliveryterm_name": "Immediate",
+    "tax_id": "1-1-700",
+    "tax_code": "SR",
+    "tax_name": "Standard Rated",
+    "tax_rate": "8.00",
+    "salesterms_id": "1-1-801",
+    "salesterms_code": "30D",
+    "salesterms_name": "30 Days",
+    "salesterms_days": "30",
+    "purchaseterms_id": "",
+    "purchaseterms_code": "",
+    "purchaseterms_name": "",
+    "purchaseterms_days": "",
+    "salespricetag_id": "",
+    "salespricetag_code": "",
+    "salespricetag_name": "",
+    "purchasepricetag_id": "",
+    "purchasepricetag_code": "",
+    "purchasepricetag_name": "",
+    "debtoraccounts_id": "1-1-100",
+    "debtoraccounts_code": "1100-000",
+    "debtoraccounts_name": "Trade Debtor",
+    "creditoraccounts_id": "",
+    "creditoraccounts_code": "",
+    "creditoraccounts_name": "",
+    "termcontrol": "1",
+    "issuspenddebtor": "0",
+    "issuspendcreditor": "0",
+    "purchaselimit": "0.00",
+    "saleslimit": "10000.00",
+    "iscontrolsaleslimit": "1",
+    "iscontrolsalesterm": "1",
+    "iscontrolpurchaselimit": "0",
+    "iscontrolpurchaseterm": "0",
+    "istransporter": "0",
+    "isprospect": "0",
+    "isdealer": "0",
+    "linkorganization_id": "",
+    "linkorganization_code": "",
+    "linkorganization_name": "",
+    "linkbranch_id": "",
+    "linkbranch_code": "",
+    "linkbranch_name": "",
     "isdebtor": "1",
     "iscreditor": "0",
     "updated": "2026-04-09 10:15:00",
