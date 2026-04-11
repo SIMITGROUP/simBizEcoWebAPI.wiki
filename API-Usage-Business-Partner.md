@@ -50,6 +50,8 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `group_code` | string | No | exact group code |
 | `industry_id` | string | No | exact industry id |
 | `industry_code` | string | No | exact industry code |
+| `salesagent_id` | string | No | exact sales agent id |
+| `salesagent_no` | string | No | exact sales agent no |
 | `alternate_name` | string | No | partial alternate name |
 | `alternatename` | string | No | alias of `alternate_name` |
 | `company_no` | string | No | partial company no |
@@ -79,6 +81,9 @@ For filter parameters such as `updated_from` and `updated_to`, use:
 | `data[].industry_id` | string | industry id |
 | `data[].industry_code` | string | industry code |
 | `data[].industry_name` | string | industry name |
+| `data[].salesagent_id` | string | sales agent id |
+| `data[].salesagent_no` | string | sales agent no |
+| `data[].salesagent_name` | string | sales agent name |
 | `data[].organization_id` | string | organization id |
 | `data[].organization_code` | string | organization code |
 | `data[].organization_name` | string | organization name |
@@ -165,6 +170,9 @@ curl -G "https://<host>/api/v3/business-partners" \
       "industry_id": "1-1-20",
       "industry_code": "TRD",
       "industry_name": "Trading",
+      "salesagent_id": "1-1-50",
+      "salesagent_no": "SA0001",
+      "salesagent_name": "John Agent",
       "organization_id": "1",
       "organization_code": "BHH",
       "organization_name": "BHH Main",
@@ -261,6 +269,9 @@ None.
 | `data.industry_id` | string | industry id |
 | `data.industry_code` | string | industry code |
 | `data.industry_name` | string | industry name |
+| `data.salesagent_id` | string | sales agent id |
+| `data.salesagent_no` | string | sales agent no |
+| `data.salesagent_name` | string | sales agent name |
 | `data.organization_id` | string | organization id |
 | `data.organization_code` | string | organization code |
 | `data.organization_name` | string | organization name |
@@ -341,6 +352,9 @@ curl -X GET "https://<host>/api/v3/business-partners/1-1-1" \
     "industry_id": "1-1-20",
     "industry_code": "TRD",
     "industry_name": "Trading",
+    "salesagent_id": "1-1-50",
+    "salesagent_no": "SA0001",
+    "salesagent_name": "John Agent",
     "organization_id": "1",
     "organization_code": "BHH",
     "organization_name": "BHH Main",
@@ -434,6 +448,9 @@ None.
 | `data.industry_id` | string | industry id |
 | `data.industry_code` | string | industry code |
 | `data.industry_name` | string | industry name |
+| `data.salesagent_id` | string | sales agent id |
+| `data.salesagent_no` | string | sales agent no |
+| `data.salesagent_name` | string | sales agent name |
 | `data.organization_id` | string | organization id |
 | `data.organization_code` | string | organization code |
 | `data.organization_name` | string | organization name |
@@ -514,6 +531,9 @@ curl -X GET "https://<host>/api/v3/business-partners/by-no/BP0001" \
     "industry_id": "1-1-20",
     "industry_code": "TRD",
     "industry_name": "Trading",
+    "salesagent_id": "1-1-50",
+    "salesagent_no": "SA0001",
+    "salesagent_name": "John Agent",
     "organization_id": "1",
     "organization_code": "BHH",
     "organization_name": "BHH Main",
